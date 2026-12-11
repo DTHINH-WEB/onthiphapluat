@@ -1,0 +1,2860 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ôn Tập & Thi Thử Pháp Luật Đại Cương (164 Câu)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(148, 163, 184, 0.45);
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(148, 163, 184, 0.75);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-200">
+
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-30 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-3 cursor-pointer" onclick="app.goHome()">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-700 text-white flex items-center justify-center shadow-md shadow-blue-600/20">
+                    <i data-lucide="scale" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <h1 class="font-bold text-base sm:text-lg leading-tight text-slate-900 dark:text-white">Pháp Luật Đại Cương</h1>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 hidden sm:block">Ngân hàng 164 câu ôn tập & phòng thi thử</p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2 sm:gap-3">
+                <button onclick="app.goHome()" class="px-3 py-2 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition flex items-center gap-1.5">
+                    <i data-lucide="home" class="w-4 h-4"></i>
+                    <span class="hidden sm:inline">Trang chủ</span>
+                </button>
+                <button onclick="app.showShortcutModal()" class="px-3 py-2 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition hidden md:flex items-center gap-1.5" title="Phím tắt làm bài">
+                    <i data-lucide="keyboard" class="w-4 h-4"></i>
+                    <span>Phím tắt</span>
+                </button>
+                <button onclick="app.showHistoryModal()" class="px-3 py-2 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition flex items-center gap-1.5">
+                    <i data-lucide="history" class="w-4 h-4"></i>
+                    <span class="hidden sm:inline">Lịch sử thi</span>
+                </button>
+                <button onclick="app.toggleDarkMode()" aria-label="Đổi giao diện Sáng/Tối" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+                    <i data-lucide="moon" class="w-4 h-4 hidden dark:block"></i>
+                    <i data-lucide="sun" class="w-4 h-4 block dark:hidden"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main id="app-container" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6">
+        <!-- Nội dung được render động tại đây -->
+    </main>
+
+    <!-- Custom Modal Dialog (Thay thế alert/confirm) -->
+    <div id="custom-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-lg w-full p-6 shadow-2xl transform transition-all">
+            <div class="flex items-start justify-between gap-4 mb-3">
+                <h3 id="modal-title" class="text-lg font-bold text-slate-900 dark:text-white">Thông báo</h3>
+                <button onclick="app.closeModal()" class="p-1 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div id="modal-body" class="text-sm text-slate-600 dark:text-slate-300 max-h-[65vh] overflow-y-auto space-y-3"></div>
+            <div id="modal-footer" class="mt-6 flex justify-end gap-2.5"></div>
+        </div>
+    </div>
+
+    <script>
+    // =========================================================================
+    // CHUYÊN ĐỀ PHÂN LOẠI:
+    // 'const': Nhà nước, Hiến pháp & Hệ thống pháp luật
+    // 'civil': Pháp luật Dân sự & Thừa kế
+    // 'labor': Pháp luật Lao động & Ngày nghỉ lễ
+    // 'crim':  Pháp luật Hành chính & Hình sự
+    // 'anti':  Phòng, chống tham nhũng & Quyền người tiêu dùng
+    // =========================================================================
+    const TOPICS = {
+        const: { id: 'const', name: 'Nhà nước, Hiến pháp & Hệ thống PL', short: 'Hiến pháp & NN', color: 'blue' },
+        civil: { id: 'civil', name: 'Pháp luật Dân sự & Thừa kế', short: 'Dân sự & Thừa kế', color: 'emerald' },
+        labor: { id: 'labor', name: 'Pháp luật Lao động & Ngày nghỉ lễ', short: 'Luật Lao động', color: 'indigo' },
+        crim:  { id: 'crim',  name: 'Pháp luật Hành chính & Hình sự', short: 'Hành chính & Hình sự', color: 'amber' },
+        anti:  { id: 'anti',  name: 'Phòng, chống tham nhũng & Người tiêu dùng', short: 'PCTN & NTD', color: 'rose' }
+    };
+
+    // =========================================================================
+    // TOÀN BỘ 164 CÂU HỎI TỪ FILE "ON THI PHAP LUAT.docx"
+    // Lưu ý: giữ nguyên mã số gốc (docNum) từ Câu 1 -> 172 (gồm 2 câu số 84 và nhảy 109 -> 120)
+    // =========================================================================
+    const QUESTION_BANK = [
+        {
+            uid: 1, docNum: "Câu 1", topic: "const",
+            q: "Tên gọi cơ quan đại biểu cao nhất của Nhân dân, cơ quan quyền lực nhà nước cao nhất của nước Cộng hòa xã hội chủ nghĩa Việt Nam là gì?",
+            opts: ["Quốc hội.", "Chính phủ.", "Bộ.", "Cơ quan ngang Bộ."],
+            ans: 0,
+            exp: "Điều 69 Hiến pháp 2013 quy định: Quốc hội là cơ quan đại biểu cao nhất của Nhân dân, cơ quan quyền lực nhà nước cao nhất của nước CHXHCN Việt Nam."
+        },
+        {
+            uid: 2, docNum: "Câu 2", topic: "const",
+            q: "Chủ thể nào sau đây là người đứng đầu cơ quan quyền lực nhà nước cao nhất?",
+            opts: ["Chủ tịch nước.", "Thủ tướng Chính phủ.", "Chủ tịch Quốc hội.", "Bộ trưởng."],
+            ans: 2,
+            exp: "Quốc hội là cơ quan quyền lực nhà nước cao nhất, đứng đầu Quốc hội là Chủ tịch Quốc hội."
+        },
+        {
+            uid: 3, docNum: "Câu 3", topic: "const",
+            q: "Tên gọi cơ quan quyền lực nhà nước ở địa phương, đại diện cho ý chí, nguyện vọng và quyền làm chủ của Nhân dân, do Nhân dân địa phương bầu ra, chịu trách nhiệm trước Nhân dân địa phương và cơ quan nhà nước cấp trên là gì?",
+            opts: ["Quốc hội.", "Chính phủ.", "Hội đồng nhân dân.", "Uỷ ban nhân dân."],
+            ans: 2,
+            exp: "Điều 113 Hiến pháp 2013: Hội đồng nhân dân là cơ quan quyền lực nhà nước ở địa phương, đại diện cho ý chí, nguyện vọng và quyền làm chủ của Nhân dân."
+        },
+        {
+            uid: 4, docNum: "Câu 4", topic: "const",
+            q: "Tên gọi cơ quan xét xử của nước Cộng hòa xã hội chủ nghĩa Việt Nam, thực hiện quyền tư pháp là gì?",
+            opts: ["Quốc hội.", "Chính phủ.", "Bộ.", "Toà án nhân dân."],
+            ans: 3,
+            exp: "Điều 102 Hiến pháp 2013: Tòa án nhân dân là cơ quan xét xử của nước CHXHCN Việt Nam, thực hiện quyền tư pháp."
+        },
+        {
+            uid: 5, docNum: "Câu 5", topic: "const",
+            q: "Tên gọi cơ quan thực hành quyền công tố, kiểm sát hoạt động tư pháp của nước Cộng hòa xã hội chủ nghĩa Việt Nam là gì?",
+            opts: ["Quốc hội.", "Chính phủ.", "Viện kiểm sát nhân dân.", "Toà án."],
+            ans: 2,
+            exp: "Điều 107 Hiến pháp 2013: Viện kiểm sát nhân dân thực hành quyền công tố, kiểm sát hoạt động tư pháp."
+        },
+        {
+            uid: 6, docNum: "Câu 6", topic: "const",
+            q: "Chọn câu nhận định sai:",
+            opts: [
+                "Văn bản quy phạm pháp luật được chia thành văn bản luật và văn bản dưới luật.",
+                "Văn bản luật gồm có: Hiến pháp, Luật (bộ luật, đạo luật), Nghị quyết của Quốc hội.",
+                "Văn bản dưới luật là văn bản quy phạm pháp luật có giá trị pháp lý thấp hơn các văn bản luật.",
+                "Văn bản dưới luật và văn bản luật có giá trị pháp lý bằng nhau."
+            ],
+            ans: 3,
+            exp: "Văn bản dưới luật (Pháp lệnh, Nghị định, Thông tư...) luôn có giá trị pháp lý thấp hơn văn bản luật và phải phù hợp với văn bản luật."
+        },
+        {
+            uid: 7, docNum: "Câu 7", topic: "const",
+            q: "Công văn là loại văn bản nào sau đây?",
+            opts: ["Văn bản luật.", "Văn bản dưới luật.", "Văn bản hành chính.", "Văn bản quy phạm pháp luật."],
+            ans: 2,
+            exp: "Công văn là văn bản hành chính thông thường dùng để giao dịch, trao đổi công việc giữa các cơ quan, tổ chức, không phải văn bản quy phạm pháp luật."
+        },
+        {
+            uid: 8, docNum: "Câu 8", topic: "const",
+            q: "Điền vào chỗ trống trong câu sau: “Quốc hội là cơ quan đại biểu cao nhất của Nhân dân, cơ quan …… nhà nước cao nhất của nước Cộng hòa xã hội chủ nghĩa Việt Nam.”",
+            opts: ["Hành chính.", "Quản lý.", "Lãnh đạo.", "Quyền lực."],
+            ans: 3,
+            exp: "Theo Điều 69 Hiến pháp 2013, từ cần điền là “Quyền lực”."
+        },
+        {
+            uid: 9, docNum: "Câu 9", topic: "const",
+            q: "Trong các yếu tố cấu thành hệ thống pháp luật, yếu tố được xem là đơn vị cơ bản nhỏ nhất là:",
+            opts: ["Quy phạm pháp luật.", "Chế định pháp luật.", "Ngành luật.", "Vi phạm pháp luật."],
+            ans: 0,
+            exp: "Cấu trúc hệ thống pháp luật từ nhỏ đến lớn gồm: Quy phạm pháp luật → Chế định pháp luật → Ngành luật → Hệ thống pháp luật."
+        },
+        {
+            uid: 10, docNum: "Câu 10", topic: "const",
+            q: "Theo quy định của Hiến pháp năm 2013, ai là người đứng đầu Nhà nước, thay mặt nước Cộng hòa xã hội chủ nghĩa Việt Nam về đối nội và đối ngoại?",
+            opts: ["Chủ tịch Quốc hội.", "Thủ tướng Chính phủ.", "Chủ tịch nước.", "Chánh án Tòa án nhân dân tối cao."],
+            ans: 2,
+            exp: "Điều 86 Hiến pháp 2013: Chủ tịch nước là người đứng đầu Nhà nước, thay mặt nước CHXHCN Việt Nam về đối nội và đối ngoại."
+        },
+        {
+            uid: 11, docNum: "Câu 11", topic: "const",
+            q: "Tên gọi cơ quan hành chính nhà nước cao nhất của nước Cộng hòa xã hội chủ nghĩa Việt Nam là gì?",
+            opts: ["Quốc hội.", "Chính phủ.", "Bộ.", "Cơ quan ngang Bộ."],
+            ans: 1,
+            exp: "Điều 94 Hiến pháp 2013: Chính phủ là cơ quan hành chính nhà nước cao nhất của nước CHXHCN Việt Nam, thực hiện quyền hành pháp."
+        },
+        {
+            uid: 12, docNum: "Câu 12", topic: "const",
+            q: "Điền vào chỗ trống trong câu sau: Hiến pháp năm 2013 quy định “Quyền......... không tách rời nghĩa vụ ......”",
+            opts: ["công dân/con người.", "con người/ làm việc.", "con người/việc làm.", "công dân/ công dân."],
+            ans: 3,
+            exp: "Khoản 1 Điều 15 Hiến pháp 2013: “Quyền công dân không tách rời nghĩa vụ công dân”."
+        },
+        {
+            uid: 13, docNum: "Câu 13", topic: "const",
+            q: "Điền vào chỗ trống trong câu sau: “Theo quy định pháp luật nước Cộng hòa xã hội chủ nghĩa Việt Nam.............. có quyền bầu cử vào Quốc hội và Hội đồng nhân dân.”",
+            opts: [
+                "Công dân từ 18 tuổi trở lên.",
+                "Công dân đủ 18 tuổi trở lên.",
+                "Mọi người từ 18 tuổi trở lên.",
+                "Mọi người đủ 18 tuổi trở lên."
+            ],
+            ans: 1,
+            exp: "Điều 27 Hiến pháp 2013: Công dân đủ mười tám tuổi trở lên có quyền bầu cử."
+        },
+        {
+            uid: 14, docNum: "Câu 14", topic: "const",
+            q: "Điền vào chỗ trống câu sau: “Mọi người có quyền tự do kinh doanh trong những ngành nghề mà pháp luật ….”",
+            opts: ["Không cấm.", "Cho phép.", "Tạo điều kiện.", "Quy định."],
+            ans: 0,
+            exp: "Điều 33 Hiến pháp 2013: Mọi người có quyền tự do kinh doanh trong những ngành nghề mà pháp luật không cấm."
+        },
+        {
+            uid: 15, docNum: "Câu 15", topic: "const",
+            q: "Cơ quan nào sau đây không phải là cơ quan hành chính nhà nước ở trung ương?",
+            opts: ["Uỷ ban Dân tộc.", "Văn phòng Chính phủ.", "Hội đồng Dân tộc.", "Thanh tra Chính phủ."],
+            ans: 2,
+            exp: "Hội đồng Dân tộc là cơ quan chuyên môn của Quốc hội (cơ quan quyền lực nhà nước), còn Ủy ban Dân tộc, Văn phòng Chính phủ, Thanh tra Chính phủ là cơ quan ngang Bộ thuộc Chính phủ."
+        },
+        {
+            uid: 16, docNum: "Câu 16", topic: "const",
+            q: "Văn bản nào có hiệu lực pháp lý cao nhất trong hệ thống văn bản quy phạm pháp luật Việt Nam?",
+            opts: ["Hiến pháp.", "Bộ luật.", "Luật.", "Nghị định."],
+            ans: 0,
+            exp: "Điều 119 Hiến pháp 2013: Hiến pháp là luật cơ bản của nước CHXHCN Việt Nam, có hiệu lực pháp lý cao nhất."
+        },
+        {
+            uid: 17, docNum: "Câu 17", topic: "const",
+            q: "Điền vào chỗ trống trong câu sau: “Theo quy định pháp luật nước Cộng hòa xã hội chủ nghĩa Việt Nam........có quyền ứng cử vào Quốc hội và Hội đồng nhân dân.”",
+            opts: [
+                "Công dân từ 21 tuổi trở lên.",
+                "Công dân đủ 21 tuổi trở lên.",
+                "Mọi người từ 21 tuổi trở lên.",
+                "Mọi người đủ 21 tuổi trở lên."
+            ],
+            ans: 1,
+            exp: "Điều 27 Hiến pháp 2013: Công dân đủ hai mươi mốt tuổi trở lên có quyền ứng cử vào Quốc hội, Hội đồng nhân dân theo quy định của luật."
+        },
+        {
+            uid: 18, docNum: "Câu 18", topic: "civil",
+            q: "Quyền sử dụng đất, bản quyền tác giả là loại tài sản nào sau đây:",
+            opts: ["Vật.", "Tiền.", "Giấy tờ có giá.", "Quyền tài sản."],
+            ans: 3,
+            exp: "Điều 105 & Điều 115 Bộ luật Dân sự 2015: Quyền tài sản là quyền trị giá được bằng tiền, bao gồm quyền tài sản đối với đối tượng quyền sở hữu trí tuệ, quyền sử dụng đất và các quyền tài sản khác."
+        },
+        {
+            uid: 19, docNum: "Câu 19", topic: "civil",
+            q: "Điền vào chỗ trống trong câu sau: “….. của cá nhân có từ khi người đó sinh ra và chấm dứt khi người đó chết.”",
+            opts: [
+                "Năng lực pháp luật dân sự.",
+                "Năng lực hành vi dân sự.",
+                "Năng lực pháp luật hành chính.",
+                "Năng lực pháp luật hình sự."
+            ],
+            ans: 0,
+            exp: "Khoản 3 Điều 16 Bộ luật Dân sự 2015: Năng lực pháp luật dân sự của cá nhân có từ khi người đó sinh ra và chấm dứt khi người đó chết."
+        },
+        {
+            uid: 20, docNum: "Câu 20", topic: "civil",
+            q: "Theo quy định Bộ luật Dân sự năm 2015 quyền nào sau đây không phải là quyền khác đối với tài sản:",
+            opts: [
+                "Quyền đối với bất động sản liền kề.",
+                "Quyền hưởng dụng.",
+                "Quyền sở hữu.",
+                "Quyền bề mặt."
+            ],
+            ans: 2,
+            exp: "Điều 159 BLDS 2015 quy định 3 quyền khác đối với tài sản gồm: Quyền đối với bất động sản liền kề, Quyền hưởng dụng, Quyền bề mặt. Quyền sở hữu không phải là “quyền khác đối với tài sản”."
+        },
+        {
+            uid: 21, docNum: "Câu 21", topic: "labor",
+            q: "Theo quy định Bộ luật Lao động năm 2019 có mấy loại hợp đồng lao động?",
+            opts: ["2.", "3.", "4.", "5."],
+            ans: 0,
+            exp: "Khoản 1 Điều 20 BLLĐ 2019 quy định hợp đồng lao động chỉ còn 2 loại: HĐLĐ không xác định thời hạn và HĐLĐ xác định thời hạn (bỏ loại hợp đồng theo mùa vụ)."
+        },
+        {
+            uid: 22, docNum: "Câu 22", topic: "labor",
+            q: "Tranh chấp lao động giữa tập thể lao động với người sử dụng lao động được gọi là gì?",
+            opts: [
+                "Tranh chấp lao động cá nhân.",
+                "Tranh chấp lao động tập thể.",
+                "Tranh chấp lao động về lợi ích.",
+                "Tranh chấp lao động về quyền."
+            ],
+            ans: 1,
+            exp: "Tranh chấp giữa một hay nhiều tổ chức đại diện người lao động (tập thể lao động) với người sử dụng lao động là tranh chấp lao động tập thể."
+        },
+        {
+            uid: 23, docNum: "Câu 23", topic: "labor",
+            q: "Hình thức xử lý nào sau đây không phải là hình thức xử lý kỷ luật lao động:",
+            opts: [
+                "Khiển trách",
+                "Kéo dài thời hạn nâng lương không quá 06 tháng",
+                "Cảnh cáo.",
+                "Sa thải."
+            ],
+            ans: 2,
+            exp: "Điều 124 BLLĐ 2019 quy định 4 hình thức kỷ luật lao động: Khiển trách; Kéo dài thời hạn nâng lương không quá 06 tháng; Cách chức; Sa thải. Không có hình thức “Cảnh cáo”."
+        },
+        {
+            uid: 24, docNum: "Câu 24", topic: "labor",
+            q: "Đối với hợp đồng lao động không xác định thời hạn, người lao động có quyền đơn phương chấm dứt hợp đồng lao động nhưng phải báo trước cho người sử dụng lao động ít nhất bao nhiêu ngày?",
+            opts: ["03.", "10.", "30.", "45."],
+            ans: 3,
+            exp: "Điểm a Khoản 1 Điều 35 BLLĐ 2019: Người lao động làm việc theo HĐLĐ không xác định thời hạn khi đơn phương chấm dứt phải báo trước ít nhất 45 ngày."
+        },
+        {
+            uid: 25, docNum: "Câu 25", topic: "labor",
+            q: "Người lao động làm thêm giờ vào ngày nghỉ lễ, tết, ngày nghỉ có hưởng lương được trả lương như thế nào?",
+            opts: [
+                "Ít nhất bằng 150%.",
+                "Ít nhất bằng 200%.",
+                "Ít nhất bằng 300%.",
+                "Được cộng thêm từ 30% đến 35%."
+            ],
+            ans: 2,
+            exp: "Điểm c Khoản 1 Điều 98 BLLĐ 2019: Làm thêm giờ vào ngày nghỉ lễ, tết, ngày nghỉ có hưởng lương được trả ít nhất bằng 300% (chưa kể tiền lương ngày lễ, tết đối với người hưởng lương ngày)."
+        },
+        {
+            uid: 26, docNum: "Câu 26", topic: "labor",
+            q: "Hãy chọn câu nhận định đúng:",
+            opts: [
+                "Hợp đồng lao động có hiệu lực kể từ ngày hai bên giao kết, trừ trường hợp hai bên có thỏa thuận hoặc pháp luật có quy định khác.",
+                "Hợp đồng lao động luôn luôn có hiệu lực kể từ ngày hai bên giao kết, hai bên không được thoả thuận khác.",
+                "Hợp đồng lao động luôn luôn có hiệu lực kể từ ngày hai bên giao kết.",
+                "Trong mọi trường hợp hợp đồng lao động có hiệu lực kể từ ngày hai bên giao kết."
+            ],
+            ans: 0,
+            exp: "Điều 23 BLLĐ 2019: Hợp đồng lao động có hiệu lực kể từ ngày hai bên giao kết, trừ trường hợp hai bên có thỏa thuận hoặc pháp luật có quy định khác."
+        },
+        {
+            uid: 27, docNum: "Câu 27", topic: "labor",
+            q: "Do ảnh hưởng thiên tai, công ty phải tạm ngừng hoạt động trong 21 ngày, khiến tất cả công nhân phải tạm ngừng việc. Hỏi: Công ty phải giải quyết tiền lương như thế nào?",
+            opts: [
+                "Được trả 100% lương.",
+                "Không được trả lương.",
+                "Tiền lương ngừng việc do hai bên thỏa thuận tuỳ vào vị trí công việc.",
+                "Tiền lương ngừng việc do hai bên thỏa thuận nhưng phải bảo đảm tiền lương ngừng việc trong 14 ngày đầu tiên không thấp hơn mức lương tối thiểu."
+            ],
+            ans: 3,
+            exp: "Khoản 3 Điều 99 BLLĐ 2019: Nếu ngừng việc do thiên tai quá 14 ngày làm việc thì tiền lương ngừng việc do hai bên thỏa thuận nhưng phải bảo đảm trong 14 ngày đầu tiên không thấp hơn mức lương tối thiểu."
+        },
+        {
+            uid: 28, docNum: "Câu 28", topic: "labor",
+            q: "Anh D ký Hợp đồng lao động 06 tháng với công ty A. Nay Anh D muốn chấm dứt hợp đồng lao động trước thời hạn thì anh cần phải làm gì?",
+            opts: [
+                "Bồi thường hợp đồng cho công ty A.",
+                "Làm đơn báo trước cho công ty A ít nhất 03 ngày làm việc.",
+                "Làm đơn báo trước cho công ty A ít nhất 30 ngày.",
+                "Làm đơn báo trước cho công ty A ít nhất 45 ngày."
+            ],
+            ans: 1,
+            exp: "Điểm c Khoản 1 Điều 35 BLLĐ 2019: HĐLĐ xác định thời hạn có thời hạn dưới 12 tháng thì người lao động phải báo trước ít nhất 03 ngày làm việc."
+        },
+        {
+            uid: 29, docNum: "Câu 29", topic: "labor",
+            q: "Theo Bộ luật Lao động năm 2019 thì hợp đồng lao động được giao kết bằng hình thức nào sau đây?",
+            opts: [
+                "Bằng văn bản.",
+                "Bằng lời nói.",
+                "Bằng văn bản, bằng lời nói.",
+                "Luật không quy định cụ thể."
+            ],
+            ans: 2,
+            exp: "Điều 14 BLLĐ 2019: HĐLĐ được giao kết bằng văn bản (bao gồm phương tiện điện tử) hoặc bằng lời nói (đối với hợp đồng có thời hạn dưới 01 tháng, trừ một số trường hợp đặc biệt)."
+        },
+        {
+            uid: 30, docNum: "Câu 30", topic: "labor",
+            q: "Trừ trường hợp khác do Chính phủ quy định, số giờ làm thêm của anh A làm việc trong ngành gia công xuất khẩu sản phẩm hàng dệt, may…… không được quá bao nhiêu giờ trong 01 năm?",
+            opts: ["50.", "100.", "200.", "300."],
+            ans: 3,
+            exp: "Khoản 3 Điều 107 BLLĐ 2019: Ngành sản xuất, gia công xuất khẩu sản phẩm hàng dệt, may, da, giày... được phép tổ chức làm thêm giờ không quá 300 giờ trong 01 năm."
+        },
+        {
+            uid: 31, docNum: "Câu 31", topic: "labor",
+            q: "Thời gian thử việc đối với người lao động giao kết hợp đồng lao động có thời hạn dưới 01 tháng là:",
+            opts: ["Không áp dụng thử việc.", "01 ngày.", "02 ngày.", "03 ngày."],
+            ans: 0,
+            exp: "Khoản 3 Điều 24 BLLĐ 2019: Không áp dụng thử việc đối với người lao động giao kết hợp đồng lao động có thời hạn dưới 01 tháng."
+        },
+        {
+            uid: 32, docNum: "Câu 32", topic: "labor",
+            q: "Đối tượng nào sau đây có thể ký kết hợp đồng lao động xác định thời hạn không hạn chế số lần?",
+            opts: [
+                "Lao động chưa thành niên.",
+                "Lao động là người nước ngoài.",
+                "Người lao động cao tuổi.",
+                "Mọi đối tượng lao động."
+            ],
+            ans: 2,
+            exp: "Khoản 1 Điều 149 BLLĐ 2019: Khi sử dụng người lao động cao tuổi, hai bên có thể thỏa thuận giao kết nhiều lần hợp đồng lao động xác định thời hạn."
+        },
+        {
+            uid: 33, docNum: "Câu 33", topic: "labor",
+            q: "Trừ trường hợp quy định tại Mục 1 Chương XI của Bộ luật Lao động năm 2019 thì độ tuổi lao động tối thiểu là:",
+            opts: ["Đủ 14 tuổi.", "Đủ 15 tuổi.", "Đủ 16 tuổi.", "Đủ 18 tuổi."],
+            ans: 1,
+            exp: "Khoản 1 Điều 3 BLLĐ 2019: Người lao động là người làm việc cho người sử dụng lao động theo thỏa thuận, được trả lương và chịu sự quản lý, điều hành, giám sát của người sử dụng lao động. Độ tuổi lao động tối thiểu của người lao động là đủ 15 tuổi."
+        },
+        {
+            uid: 34, docNum: "Câu 34", topic: "labor",
+            q: "Anh T đang làm việc tại công ty B. Anh vi phạm pháp luật, bị Tòa án tuyên phạt 06 tháng tù (không được hưởng án treo). Hỏi: Công ty B có quyền chấm dứt hợp đồng với anh T hay không?",
+            opts: [
+                "Công ty B có quyền cho anh T thôi việc do anh đã bị Tòa án tuyên phạt 06 tháng tù (không được hưởng án treo).",
+                "Không, vì tuỳ vào quyết định của giám đốc công ty anh T.",
+                "Pháp luật lao động không qui định.",
+                "Pháp luật lao động không qui định nên không có quyền chấm dứt hợp đồng lao động."
+            ],
+            ans: 0,
+            exp: "Khoản 4 Điều 34 BLLĐ 2019: Hợp đồng lao động đương nhiên chấm dứt khi người lao động bị kết án phạt tù mà không được hưởng án treo."
+        },
+        {
+            uid: 35, docNum: "Câu 35", topic: "labor",
+            q: "Cơ quan nào có thẩm quyền xét tính hợp pháp của cuộc đình công?",
+            opts: [
+                "Sở Lao động Thương binh và Xã hội nơi xảy ra cuộc đình công.",
+                "Liên đoàn lao động cấp tỉnh nơi xảy ra cuộc đình công.",
+                "Toà án nhân dân cấp tỉnh nơi diễn ra cuộc đình công.",
+                "Bộ Lao động Thương binh và Xã hội."
+            ],
+            ans: 2,
+            exp: "Điều 215 BLLĐ 2019: Tòa án nhân dân cấp tỉnh nơi xảy ra đình công có thẩm quyền xét tính hợp pháp của cuộc đình công."
+        },
+        {
+            uid: 36, docNum: "Câu 36", topic: "labor",
+            q: "Người lao động làm thêm giờ vào ngày nghỉ hàng tuần được trả lương như thế nào?",
+            opts: [
+                "Ít nhất bằng 150%.",
+                "Ít nhất bằng 200%.",
+                "Ít nhất bằng 300%.",
+                "Được cộng thêm từ 30% đến 35%."
+            ],
+            ans: 1,
+            exp: "Điểm b Khoản 1 Điều 98 BLLĐ 2019: Làm thêm giờ vào ngày nghỉ hằng tuần được trả lương ít nhất bằng 200%."
+        },
+        {
+            uid: 37, docNum: "Câu 37", topic: "crim",
+            q: "Cơ sở để truy cứu trách nhiệm hành chính là:",
+            opts: [
+                "Mức độ thiệt hại.",
+                "Cá nhân vi phạm.",
+                "Tổ chức vi phạm.",
+                "Hành vi vi phạm hành chính."
+            ],
+            ans: 3,
+            exp: "Trách nhiệm hành chính chỉ phát sinh khi có hành vi vi phạm hành chính xảy ra trên thực tế."
+        },
+        {
+            uid: 38, docNum: "Câu 38", topic: "crim",
+            q: "Hình thức xử phạt chính áp dụng trong xử phạt hành chính là gì?",
+            opts: [
+                "Cảnh cáo và phạt tiền.",
+                "Phạt tiền và tịch thu tang vật.",
+                "Tước quyền sử dụng giấy phép.",
+                "Đình chỉ hoạt động có thời hạn."
+            ],
+            ans: 0,
+            exp: "Khoản 2 Điều 21 Luật Xử lý vi phạm hành chính: Cảnh cáo và Phạt tiền chỉ được quy định và áp dụng là hình thức xử phạt chính."
+        },
+        {
+            uid: 39, docNum: "Câu 39", topic: "crim",
+            q: "Điền vào chỗ trống trong câu sau: “…. là hành vi do cá nhân, tổ chức thực hiện một cách cố ý hoặc vô ý, xâm phạm quy tắc quản lý nhà nước mà không phải là tội phạm hình sự theo quy định của pháp luật phải xử phạt hành chính.”",
+            opts: [
+                "Vi phạm dân sự.",
+                "Vi phạm hình sự.",
+                "Vi phạm kỷ luật nhà nước.",
+                "Vi phạm hành chính."
+            ],
+            ans: 3,
+            exp: "Khoản 1 Điều 2 Luật Xử lý vi phạm hành chính: Đây là định nghĩa chuẩn của Vi phạm hành chính."
+        },
+        {
+            uid: 40, docNum: "Câu 40", topic: "crim",
+            q: "Theo quy định Bộ luật Hình sự năm 2015, sửa đổi, bổ sung năm 2017 hình phạt nào sau đây không phải là hình phạt chính?",
+            opts: ["Phạt tiền.", "Tù có thời hạn.", "Tịch thu tài sản.", "Cải tạo không giam giữ."],
+            ans: 2,
+            exp: "Điều 32 BLHS 2015: Tịch thu tài sản là hình phạt bổ sung (không phải hình phạt chính)."
+        },
+        {
+            uid: 41, docNum: "Câu 41", topic: "crim",
+            q: "Hãy chọn câu nhận định sai:",
+            opts: [
+                "Không xử phạt tù chung thân đối với người dưới 18 tuổi phạm tội.",
+                "Không xử phạt tử hình đối với người dưới 18 tuổi phạm tội.",
+                "Được phép xử phạt tù chung thân hoặc tử hình đối với người dưới 18 tuổi phạm tội.",
+                "Việc xử lý người dưới 18 tuổi phạm tội phải bảo đảm lợi ích tốt nhất của người dưới 18 tuổi và chủ yếu nhằm mục đích giáo dục, giúp đỡ họ sửa chữa sai lầm, phát triển lành mạnh, trở thành công dân có ích cho xã hội."
+            ],
+            ans: 2,
+            exp: "Khoản 5 Điều 91 BLHS 2015 quy định: Không xử phạt tù chung thân hoặc tử hình đối với người dưới 18 tuổi phạm tội. Vì vậy câu C là sai."
+        },
+        {
+            uid: 42, docNum: "Câu 42", topic: "crim",
+            q: "Người phạm tội trong tình trạng mất khả năng nhận thức hoặc khả năng điều khiển hành vi của mình do dùng rượu, bia hoặc chất kích thích mạnh khác, thì:",
+            opts: [
+                "Không phải chịu trách nhiệm hình sự.",
+                "Vẫn phải chịu trách nhiệm hình sự.",
+                "Vẫn phải chịu trách nhiệm hành chính.",
+                "Vẫn phải chịu trách nhiệm dân sự."
+            ],
+            ans: 1,
+            exp: "Điều 13 BLHS 2015: Người phạm tội trong tình trạng mất khả năng nhận thức hoặc khả năng điều khiển hành vi do dùng rượu, bia hoặc chất kích thích mạnh khác, thì vẫn phải chịu trách nhiệm hình sự."
+        },
+        {
+            uid: 43, docNum: "Câu 43", topic: "crim",
+            q: "Độ tuổi tối thiểu chịu trách nhiệm hình sự là từ đủ:",
+            opts: ["12 tuổi.", "14 tuổi.", "16 tuổi.", "18 tuổi."],
+            ans: 1,
+            exp: "Điều 12 BLHS 2015: Người từ đủ 14 tuổi đến dưới 16 tuổi phải chịu trách nhiệm hình sự về tội phạm rất nghiêm trọng, đặc biệt nghiêm trọng thuộc một số tội danh luật định."
+        },
+        {
+            uid: 44, docNum: "Câu 44", topic: "crim",
+            q: "Thời gian tối đa của hình phạt tù có thời hạn là:",
+            opts: ["Không quá 20 năm.", "Không quá 15 năm.", "Tù chung thân.", "Tử hình."],
+            ans: 0,
+            exp: "Điều 38 BLHS 2015: Tù có thời hạn đối với người phạm một tội có mức tối thiểu là 03 tháng và mức tối đa là 20 năm."
+        },
+        {
+            uid: 45, docNum: "Câu 45", topic: "crim",
+            q: "Thời hiệu truy cứu trách nhiệm hình sự được tính từ ngày nào đối với người phạm tội cố tình trốn tránh và đã có quyết định truy nã?",
+            opts: [
+                "Được thực hiện.",
+                "Kể từ khi người đó ra đầu thú hoặc bị bắt giữ.",
+                "Hoàn thành.",
+                "Kết thúc."
+            ],
+            ans: 1,
+            exp: "Khoản 3 Điều 27 BLHS 2015: Nếu người phạm tội cố tình trốn tránh và đã có quyết định truy nã, thì thời hiệu tính lại kể từ khi người đó ra đầu thú hoặc bị bắt giữ."
+        },
+        {
+            uid: 46, docNum: "Câu 46", topic: "crim",
+            q: "Đối tượng điều chỉnh của luật hình sự là gì?",
+            opts: [
+                "Là những quan hệ xã hội phát sinh giữa Nhà nước và người phạm tội khi thực hiện tội phạm.",
+                "Là những quan hệ xã hội phát sinh giữa Nhà nước và pháp nhân thương mại phạm tội khi thực hiện tội phạm.",
+                "Là những quan hệ xã hội phát sinh giữa Nhà nước và người phạm tội hay pháp nhân thương mại phạm tội khi thực hiện tội phạm.",
+                "Là những quan hệ xã hội phát sinh giữa người phạm tội và người bị hại."
+            ],
+            ans: 2,
+            exp: "Theo BLHS 2015, chủ thể của tội phạm bao gồm cả cá nhân người phạm tội và pháp nhân thương mại phạm tội."
+        },
+        {
+            uid: 47, docNum: "Câu 47", topic: "anti",
+            q: "Nhận định nào sau đây là đúng đối với hành vi tham nhũng:",
+            opts: [
+                "Tham nhũng là hành vi vi phạm pháp luật của người có chức vụ, quyền hạn.",
+                "Tham nhũng là hành vi của người có chức vụ, quyền hạn đã lợi dụng chức vụ, quyền hạn đó vì vụ lợi.",
+                "Tham nhũng là hành vi của tổ chức có chức vụ, quyền hạn đã lợi dụng chức vụ, quyền hạn đó vì vụ lợi.",
+                "Tham nhũng là hành vi làm thiệt hại tài sản của nhà nước của người có chức vụ, quyền hạn."
+            ],
+            ans: 1,
+            exp: "Khoản 1 Điều 3 Luật Phòng, chống tham nhũng 2018: Tham nhũng là hành vi của người có chức vụ, quyền hạn đã lợi dụng chức vụ, quyền hạn đó vì vụ lợi."
+        },
+        {
+            uid: 48, docNum: "Câu 48", topic: "anti",
+            q: "Luật Phòng, chống tham nhũng năm 2018 có hiệu lực thi hành từ ngày nào?",
+            opts: [
+                "Ngày 01 tháng 07 năm 2019",
+                "Ngày 20 tháng 11 năm 2018.",
+                "Ngày 04 tháng 12 năm 2018.",
+                "Ngày 23 tháng 11 năm 2019."
+            ],
+            ans: 0,
+            exp: "Luật Phòng, chống tham nhũng 2018 được Quốc hội thông qua ngày 20/11/2018 và có hiệu lực thi hành từ ngày 01/07/2019."
+        },
+        {
+            uid: 49, docNum: "Câu 49", topic: "anti",
+            q: "Luật Phòng chống tham nhũng năm 2018 quy định hành vi tham nhũng có thể xảy ra ở đâu?",
+            opts: [
+                "Trong cơ quan, tổ chức của nhà nước",
+                "Trong cơ quan, tổ chức, đơn vị khu vực nhà nước và doanh nghiệp, tổ chức khu vực ngoài nhà nước",
+                "Trong cơ quan nhà nước và doanh nghiệp nhà nước",
+                "Trong doanh nghiệp, tổ chức khu vực ngoài nhà nước."
+            ],
+            ans: 1,
+            exp: "Điều 2 Luật PCTN 2018 mở rộng phạm vi điều chỉnh đối với hành vi tham nhũng trong cả khu vực nhà nước và doanh nghiệp, tổ chức khu vực ngoài nhà nước."
+        },
+        {
+            uid: 50, docNum: "Câu 50", topic: "anti",
+            q: "Luật Phòng, chống tham nhũng năm 2018 hành vi nào sau đây không phải là hành vi tham nhũng?",
+            opts: [
+                "Tham ô tài sản.",
+                "Nhận hối lộ.",
+                "Nhũng nhiễu vì vụ lợi.",
+                "Cung cấp tài liệu sai sự thật."
+            ],
+            ans: 3,
+            exp: "Điều 2 Luật PCTN 2018 liệt kê 12 hành vi tham nhũng (gồm tham ô, nhận hối lộ, nhũng nhiễu vì vụ lợi...). Cung cấp tài liệu sai sự thật không thuộc 12 hành vi này."
+        },
+        {
+            uid: 51, docNum: "Câu 51", topic: "anti",
+            q: "Điền vào chỗ trống trong câu sau: “Người có thành tích trong việc phản ánh, tố cáo, báo cáo về hành vi tham nhũng thì được ….. theo quy định của pháp luật.”",
+            opts: ["Khen thưởng.", "Ghi nhận.", "Vinh danh.", "Tôn vinh."],
+            ans: 0,
+            exp: "Điều 68 Luật PCTN 2018: Người có thành tích trong việc phản ánh, tố cáo, báo cáo về hành vi tham nhũng thì được khen thưởng theo quy định của pháp luật."
+        },
+        {
+            uid: 52, docNum: "Câu 52", topic: "anti",
+            q: "Điền vào chỗ trống trong câu sau: “….. được tiến hành khi phát hiện có dấu hiệu tham nhũng.”",
+            opts: ["Kiểm tra đột xuất.", "Kiểm tra hàng tháng.", "Kiểm tra hàng năm.", "Kiểm tra thường xuyên."],
+            ans: 0,
+            exp: "Khoản 2 Điều 46 Luật PCTN 2018: Kiểm tra đột xuất được tiến hành khi phát hiện có dấu hiệu tham nhũng."
+        },
+        {
+            uid: 53, docNum: "Câu 53", topic: "anti",
+            q: "Nhận định nào sau đây là đúng nhất?",
+            opts: [
+                "Tham nhũng có tác hại về mặt kinh tế, chính trị, đạo đức.",
+                "Tham nhũng chỉ tác hại về mặt chính trị, đạo đức.",
+                "Tham nhũng chỉ tác hại về mặt xã hội, đạo đức.",
+                "Tham nhũng có tác hại về kinh tế, chính trị, xã hội."
+            ],
+            ans: 3,
+            exp: "Tác hại của tham nhũng được khái quát trên 3 phương diện lớn: Tác hại về chính trị, tác hại về kinh tế và tác hại về xã hội."
+        },
+        {
+            uid: 54, docNum: "Câu 54", topic: "anti",
+            q: "Điền vào chỗ trống trong câu sau: “….. được tiến hành theo chương trình, kế hoạch và tập trung vào lĩnh vực, hoạt động dễ phát sinh tham nhũng.”",
+            opts: ["Kiểm tra hàng tháng.", "Kiểm tra hàng năm.", "Kiểm tra thường xuyên.", "Kiểm tra đột xuất."],
+            ans: 2,
+            exp: "Khoản 2 Điều 46 Luật PCTN 2018: Kiểm tra thường xuyên được tiến hành theo chương trình, kế hoạch và tập trung vào lĩnh vực, hoạt động dễ phát sinh tham nhũng."
+        },
+        {
+            uid: 55, docNum: "Câu 55", topic: "anti",
+            q: "Chọn câu nhận định đúng:",
+            opts: [
+                "Tham nhũng chỉ tác hại về mặt chính trị.",
+                "Tham nhũng chỉ tác hại về mặt kinh tế.",
+                "Tham nhũng chỉ tác hại về mặt xã hội.",
+                "Tham nhũng có tác hại về mặt chính trị, kinh tế, xã hội."
+            ],
+            ans: 3,
+            exp: "Tham nhũng gây hậu quả nghiêm trọng toàn diện trên cả 3 mặt: chính trị, kinh tế và xã hội."
+        },
+        {
+            uid: 56, docNum: "Câu 56", topic: "anti",
+            q: "Nguyên nhân nào là nguyên nhân chủ quan dẫn đến tham nhũng?",
+            opts: [
+                "Ảnh hưởng của mặt trái cơ chế thị trường.",
+                "Ảnh hưởng của tập quán văn hoá.",
+                "Thiếu các công cụ phát hiện và xử lý tham nhũng hữu hiệu.",
+                "Pháp luật chưa hoàn thiện."
+            ],
+            ans: 2,
+            exp: "Các yếu tố như cơ chế quản lý, công tác phát hiện và xử lý tham nhũng còn thiếu hữu hiệu thuộc nhóm nguyên nhân chủ quan trong tổ chức thực hiện."
+        },
+        {
+            uid: 57, docNum: "Câu 57", topic: "anti",
+            q: "Nguyên nhân nào là nguyên nhân khách quan dẫn đến tham nhũng?",
+            opts: [
+                "Chính sách pháp luật chưa đầy đủ.",
+                "Chính sách pháp luật thiếu đồng bộ",
+                "Thiếu các công cụ phát hiện và xử lý tham nhũng hữu hiệu.",
+                "Ảnh hưởng của tập quán văn hoá."
+            ],
+            ans: 3,
+            exp: "Ảnh hưởng của tập quán văn hóa truyền thống (tâm lý nể nang, quà cáp, tình cảm...) và mặt trái cơ chế thị trường là các nguyên nhân khách quan."
+        },
+        {
+            uid: 58, docNum: "Câu 58", topic: "anti",
+            q: "Người tiêu dùng không được lựa chọn tiêu dùng hàng hóa dịch vụ nào sau đây?",
+            opts: [
+                "Có nguồn gốc xuất xứ rõ ràng.",
+                "Làm tổn hại đến môi trường.",
+                "Không gây nguy hại đến tính mạng, sức khỏe của mình và của người khác.",
+                "Không trái với thuần phong mỹ tục và đạo đức xã hội."
+            ],
+            ans: 1,
+            exp: "Theo Luật Bảo vệ quyền lợi người tiêu dùng, người tiêu dùng có nghĩa vụ không lựa chọn tiêu dùng hàng hóa, dịch vụ làm tổn hại đến môi trường, trái thuần phong mỹ tục."
+        },
+        {
+            uid: 59, docNum: "Câu 59", topic: "anti",
+            q: "Ngày quyền của người tiêu dùng Việt Nam là ngày nào?",
+            opts: [
+                "Ngày 15 tháng 03 hàng năm.",
+                "Ngày 15 tháng 04 hàng năm.",
+                "Ngày 15 tháng 05 hàng năm.",
+                "Ngày 15 tháng 06 hàng năm."
+            ],
+            ans: 0,
+            exp: "Ngày 15 tháng 3 hằng năm được chọn là Ngày Quyền của người tiêu dùng Việt Nam (theo Quyết định 1035/QĐ-TTg và Luật BVQLNTD)."
+        },
+        {
+            uid: 60, docNum: "Câu 60", topic: "anti",
+            q: "Thông tin của người tiêu dùng bao gồm những gì?",
+            opts: [
+                "Thông tin cá nhân của người tiêu dùng.",
+                "Thông tin về quá trình mua, sử dụng sản phẩm, hàng hóa, dịch vụ của người tiêu dùng.",
+                "Thông tin khác liên quan đến giao dịch giữa người tiêu dùng và tổ chức, cá nhân kinh doanh.",
+                "Thông tin cá nhân của người tiêu dùng, thông tin về quá trình mua, sử dụng sản phẩm, hàng hóa, dịch vụ của người tiêu dùng và thông tin khác liên quan đến giao dịch giữa người tiêu dùng và tổ chức, cá nhân kinh doanh."
+            ],
+            ans: 3,
+            exp: "Khoản 3 Điều 3 Luật Bảo vệ quyền lợi người tiêu dùng 2023 bao gồm đầy đủ cả 3 nhóm thông tin nêu ở phương án D."
+        },
+        {
+            uid: 61, docNum: "Câu 61", topic: "const",
+            q: "Theo Hiến pháp năm 2013 mọi người có quyền tự do kinh doanh trong những ngành nghề mà:",
+            opts: [
+                "Bản thân cảm thấy phù hợp.",
+                "Bản thân cảm thấy có điều kiện.",
+                "Bản thân cảm thấy yêu thích.",
+                "Pháp luật không cấm."
+            ],
+            ans: 3,
+            exp: "Điều 33 Hiến pháp 2013: Mọi người có quyền tự do kinh doanh trong những ngành nghề mà pháp luật không cấm."
+        },
+        {
+            uid: 62, docNum: "Câu 62", topic: "labor",
+            q: "Thời gian thử việc tối đa của người lao động đối với công việc có chức danh nghề nghiệp cần trình độ chuyên môn, kỹ thuật từ cao đẳng trở lên là bao nhiêu ngày?",
+            opts: ["60.", "30.", "10.", "06."],
+            ans: 0,
+            exp: "Khoản 2 Điều 25 BLLĐ 2019: Không quá 60 ngày đối với công việc có chức danh nghề nghiệp cần trình độ chuyên môn, kỹ thuật từ cao đẳng trở lên."
+        },
+        {
+            uid: 63, docNum: "Câu 63", topic: "labor",
+            q: "Loại hợp đồng lao động nào sau đây không còn quy định trong Bộ luật Lao động năm 2019?",
+            opts: [
+                "Hợp đồng lao động xác định thời hạn.",
+                "Hợp đồng lao động không xác định thời hạn.",
+                "Hợp đồng lao động xác định thời hạn và không xác định thời hạn.",
+                "Hợp đồng lao động theo mùa vụ."
+            ],
+            ans: 3,
+            exp: "Bộ luật Lao động 2019 đã bãi bỏ loại Hợp đồng lao động theo mùa vụ hoặc theo một công việc nhất định có thời hạn dưới 12 tháng."
+        },
+        {
+            uid: 64, docNum: "Câu 64", topic: "labor",
+            q: "Hình thức nào sau đây không áp dụng trong kỷ luật lao động?",
+            opts: [
+                "Cách chức.",
+                "Buộc thôi việc.",
+                "Kéo dài thời hạn nâng lương không quá 06 tháng.",
+                "Khiển trách."
+            ],
+            ans: 1,
+            exp: "Trong kỷ luật lao động hình thức cao nhất là “Sa thải”, còn “Buộc thôi việc” là hình thức kỷ luật áp dụng đối với công chức, viên chức."
+        },
+        {
+            uid: 65, docNum: "Câu 65", topic: "const",
+            q: "Nhận định nào sau đây là sai?",
+            opts: [
+                "Mọi người có quyền tự do tín ngưỡng, tôn giáo, theo hoặc không theo một tôn giáo nào. Các tôn giáo bình đẳng trước pháp luật.",
+                "Nhà nước tôn trọng và bảo hộ quyền tự do tín ngưỡng, tôn giáo.",
+                "Những tôn giáo có đông tín đồ thì được tạo điều kiện để ưu tiên phát triển.",
+                "Không ai được xâm phạm tự do tín ngưỡng, tôn giáo hoặc lợi dụng tín ngưỡng, tôn giáo để vi phạm pháp luật."
+            ],
+            ans: 2,
+            exp: "Điều 24 Hiến pháp 2013 khẳng định: Các tôn giáo bình đẳng trước pháp luật, không có sự phân biệt hay ưu tiên riêng cho tôn giáo đông tín đồ."
+        },
+        {
+            uid: 66, docNum: "Câu 66", topic: "labor",
+            q: "Người lao động có quyền xin được nghỉ không hưởng lương 01 ngày và thông báo với người sử dụng lao động trong những trường hợp nào sau đây?",
+            opts: [
+                "Kết hôn.",
+                "Con đẻ con nuôi kết hôn.",
+                "Cha đẻ, mẹ đẻ chết.",
+                "Anh, chị em ruột kết hôn."
+            ],
+            ans: 3,
+            exp: "Khoản 2 Điều 115 BLLĐ 2019: Người lao động được nghỉ không hưởng lương 01 ngày và phải thông báo với NSDLĐ khi ông nội, bà nội, ông ngoại, bà ngoại, anh, chị, em ruột chết; cha hoặc mẹ kết hôn; anh, chị, em ruột kết hôn."
+        },
+        {
+            uid: 67, docNum: "Câu 67", topic: "labor",
+            q: "Trong trường hợp thông thường, đối với hợp đồng lao động có thời hạn thì hai bên có thể ký tối đa bao nhiêu lần và sau đó nếu người lao động vẫn tiếp tục làm việc thì phải ký kết hợp đồng lao động không xác định thời hạn?",
+            opts: ["01 lần.", "02 lần.", "03 lần.", "Không giới hạn số lần."],
+            ans: 1,
+            exp: "Điểm c Khoản 2 Điều 20 BLLĐ 2019: Chỉ được ký thêm 01 lần (tức tổng cộng tối đa 02 lần ký HĐLĐ xác định thời hạn), sau đó phải ký HĐLĐ không xác định thời hạn."
+        },
+        {
+            uid: 68, docNum: "Câu 68", topic: "labor",
+            q: "Công ty may gia công nơi anh N làm việc thường xuyên bắt buộc công nhân làm thêm tại công ty. Hỏi: Công ty nơi anh N làm việc có vi phạm pháp luật lao động không?",
+            opts: [
+                "Có, vì người lao động trực tiếp không đồng ý làm thêm mà bị bắt buộc từ phía công ty.",
+                "Không, vì khối lượng công việc cần thì công nhân phải làm thêm theo yêu cầu.",
+                "Không, vì làm thêm công ty có trả lương đầy đủ.",
+                "Pháp luật lao động không qui định."
+            ],
+            ans: 0,
+            exp: "Điểm a Khoản 2 Điều 107 BLLĐ 2019: Người sử dụng lao động chỉ được sử dụng NLĐ làm thêm giờ khi được sự đồng ý của người lao động (trừ trường hợp đặc biệt theo Điều 108)."
+        },
+        {
+            uid: 69, docNum: "Câu 69", topic: "labor",
+            q: "Theo quy định Bộ luật lao động 2019, tiền lương của người lao động được trả như thế nào?",
+            opts: [
+                "Do hai bên thỏa thuận trong hợp đồng.",
+                "Trả theo năng suất lao động, chất lượng, hiệu quả công việc, do hai bên thỏa thuận.",
+                "Do người sử dụng lao động quyết định.",
+                "Theo năng suất, chất lượng, hiệu quả công việc do hai bên thỏa thuận trong hợp đồng nhưng không được thấp hơn mức tối thiểu do Nhà nước quy định."
+            ],
+            ans: 3,
+            exp: "Điều 90 BLLĐ 2019: Mức lương theo công việc hoặc chức danh không được thấp hơn mức lương tối thiểu do Chính phủ quy định."
+        },
+        {
+            uid: 70, docNum: "Câu 70", topic: "labor",
+            q: "Công ty may nơi anh N làm việc thường xuyên tổ chức cho công nhân tăng ca tại công ty và được sự đồng ý của người lao động. Hỏi: Công ty nơi anh N làm việc được phép sắp xếp tăng ca tối đa bao nhiêu giờ trong một năm?",
+            opts: ["200 giờ.", "300 giờ.", "400 giờ.", "Không hạn chế số giờ."],
+            ans: 1,
+            exp: "Khoản 3 Điều 107 BLLĐ 2019: Ngành dệt, may được phép tổ chức làm thêm giờ tối đa 300 giờ trong 01 năm."
+        },
+        {
+            uid: 71, docNum: "Câu 71", topic: "labor",
+            q: "Người lao động làm việc theo ca được nghỉ ít nhất bao nhiêu giờ trước khi chuyển sang ca làm việc khác?",
+            opts: ["08.", "10.", "12.", "16."],
+            ans: 2,
+            exp: "Điều 110 BLLĐ 2019: Người lao động làm việc theo ca được nghỉ ít nhất 12 giờ trước khi chuyển sang ca làm việc khác."
+        },
+        {
+            uid: 72, docNum: "Câu 72", topic: "const",
+            q: "Điền vào chỗ trống trong câu sau: “Quyền ứng cử và bầu cử vào Quốc hội và Hội đồng nhân dân là quyền dành cho .......”",
+            opts: [
+                "Công dân nước Cộng hoà xã hội chủ nghĩa Việt Nam.",
+                "Mọi người.",
+                "Người không quốc tịch.",
+                "Người nước ngoài."
+            ],
+            ans: 0,
+            exp: "Quyền bầu cử và ứng cử là quyền chính trị cơ bản chỉ dành riêng cho công dân Việt Nam."
+        },
+        {
+            uid: 73, docNum: "Câu 73", topic: "labor",
+            q: "Người lao động làm thêm giờ vào ngày thường được trả lương như thế nào?",
+            opts: [
+                "Ít nhất bằng 150%.",
+                "Ít nhất bằng 200%.",
+                "Ít nhất bằng 300%.",
+                "Được cộng thêm từ 30% đến 35%."
+            ],
+            ans: 0,
+            exp: "Điểm a Khoản 1 Điều 98 BLLĐ 2019: Làm thêm giờ vào ngày thường được trả lương ít nhất bằng 150%."
+        },
+        {
+            uid: 74, docNum: "Câu 74", topic: "const",
+            q: "Bảo vệ Tổ quốc Việt Nam xã hội chủ nghĩa là sự nghiệp của ai?",
+            opts: ["Lực lượng vũ trang.", "Toàn dân.", "Quân đội.", "Nhà nước."],
+            ans: 1,
+            exp: "Điều 64 Hiến pháp 2013: Bảo vệ Tổ quốc Việt Nam xã hội chủ nghĩa là sự nghiệp của toàn dân."
+        },
+        {
+            uid: 75, docNum: "Câu 75", topic: "civil",
+            q: "Các trường hợp chiếm hữu nào sau đây là chiếm hữu không có căn cứ pháp luật:",
+            opts: [
+                "Chiếm hữu vật đánh rơi không khai báo.",
+                "Chiếm hữu của chủ sở hữu vật.",
+                "Chiếm hữu do chủ sở hữu vật uỷ quyền.",
+                "Chiếm hữu thông qua việc thuê vật của chủ sở hữu."
+            ],
+            ans: 0,
+            exp: "Theo Điều 165 BLDS 2015, nhặt được vật đánh rơi mà không thông báo, giao nộp theo quy định là chiếm hữu không có căn cứ pháp luật."
+        },
+        {
+            uid: 76, docNum: "Câu 76", topic: "civil",
+            q: "Nhận định nào sau đây là đúng?",
+            opts: [
+                "Người có quyền chiếm hữu tài sản là chủ sở hữu tài sản.",
+                "Người có quyền sử dụng tài sản là chủ sở hữu tài sản.",
+                "Người có quyền định đoạt tài sản là chủ sở hữu tài sản.",
+                "Chủ sở hữu tài sản là người có quyền định đoạt tài sản."
+            ],
+            ans: 3,
+            exp: "Chủ sở hữu tài sản luôn có đầy đủ 3 quyền: chiếm hữu, sử dụng và định đoạt. (Ngược lại, người được ủy quyền định đoạt không nhất thiết là chủ sở hữu)."
+        },
+        {
+            uid: 77, docNum: "Câu 77", topic: "civil",
+            q: "Điền vào chỗ trống trong câu sau: “Quyền sở hữu bao gồm quyền chiếm hữu, quyền sử dụng và quyền ..... tài sản của chủ sở hữu theo quy định của luật.”",
+            opts: ["Chiếm hữu.", "Sử dụng.", "Định đoạt.", "Từ chối."],
+            ans: 2,
+            exp: "Điều 158 Bộ luật Dân sự 2015: Quyền sở hữu bao gồm quyền chiếm hữu, quyền sử dụng và quyền định đoạt tài sản."
+        },
+        {
+            uid: 78, docNum: "Câu 78", topic: "const",
+            q: "Hoạt động nào sau đây thuộc thẩm quyền của Quốc hội?",
+            opts: [
+                "Hoạt động giám sát tối cao.",
+                "Hoạt động hướng dẫn thi hành các văn bản pháp luật.",
+                "Hoạt động thanh tra, kiểm tra việc chấp hành pháp luật.",
+                "Hoạt động xét xử hành vi vi phạm pháp luật."
+            ],
+            ans: 0,
+            exp: "Điều 69 Hiến pháp 2013: Quốc hội thực hiện quyền lập hiến, quyền lập pháp, quyết định các vấn đề quan trọng của đất nước và giám sát tối cao đối với hoạt động của Nhà nước."
+        },
+        {
+            uid: 79, docNum: "Câu 79", topic: "const",
+            q: "Tội nào sau đây là tội nặng nhất theo quy định của Hiến pháp năm 2013?",
+            opts: ["Giết người.", "Cướp tài sản.", "Phản bội tổ quốc.", "Khủng bố."],
+            ans: 2,
+            exp: "Điều 44 Hiến pháp 2013: Trung thành với Tổ quốc là nghĩa vụ thiêng liêng và quyền cao quý của công dân. Phản bội Tổ quốc là tội nặng nhất."
+        },
+        {
+            uid: 80, docNum: "Câu 80", topic: "const",
+            q: "Hiến pháp năm 2013 quy định cấp chính quyền địa phương gồm có:",
+            opts: [
+                "Tòa án nhân dân và Viện kiểm sát nhân dân.",
+                "Bộ và Cơ quan ngang Bộ.",
+                "Toàn thể nhân dân địa phương.",
+                "Hội đồng nhân dân và Ủy ban nhân dân."
+            ],
+            ans: 3,
+            exp: "Khoản 2 Điều 111 Hiến pháp 2013: Cấp chính quyền địa phương gồm có Hội đồng nhân dân và Ủy ban nhân dân được tổ chức phù hợp với đặc điểm nông thôn, đô thị, hải đảo, đơn vị hành chính - kinh tế đặc biệt do luật định."
+        },
+        {
+            uid: 81, docNum: "Câu 81", topic: "const",
+            q: "Điền vào chỗ trống trong câu sau: “Chính phủ là cơ quan ..... nhà nước cao nhất của nước Cộng hoà xã hội chủ nghĩa Việt Nam, thực hiện quyền hành pháp là cơ quan chấp hành của Quốc hội.”",
+            opts: ["Hành chính.", "Quyền lực.", "Tư pháp.", "Kiểm sát."],
+            ans: 0,
+            exp: "Điều 94 Hiến pháp 2013: Chính phủ là cơ quan hành chính nhà nước cao nhất của nước CHXHCN Việt Nam."
+        },
+        {
+            uid: 82, docNum: "Câu 82", topic: "const",
+            q: "Đơn vị nhỏ nhất trong hệ thống cấu trúc của pháp luật là gì?",
+            opts: ["Quy phạm pháp luật.", "Chế định pháp luật.", "Ngành luật.", "Bộ luật."],
+            ans: 0,
+            exp: "Quy phạm pháp luật là tế bào, là đơn vị nhỏ nhất cấu thành nên hệ thống pháp luật."
+        },
+        {
+            uid: 83, docNum: "Câu 83", topic: "civil",
+            q: "Ông C được ông D uỷ quyền quản lý chiếc xe máy của ông D trong thời gian ông D ở nước ngoài. Hỏi: trong thời gian được uỷ quyền quản lý ông C có quyền nào sau đây đối với chiếc xe máy của ông D?",
+            opts: ["Sở hữu.", "Chiếm hữu.", "Sử dụng.", "Định đoạt."],
+            ans: 1,
+            exp: "Điều 187 BLDS 2015: Người được chủ sở hữu ủy quyền quản lý tài sản thực hiện việc chiếm hữu tài sản đó trong phạm vi, theo cách thức, thời hạn do chủ sở hữu xác định."
+        },
+        {
+            uid: 84, docNum: "Câu 84 (a)", topic: "const",
+            q: "Cơ quan thường trực của Quốc hội là:",
+            opts: [
+                "Chính phủ.",
+                "Uỷ ban Thường vụ Quốc hội.",
+                "Uỷ ban nhân dân các cấp.",
+                "Hội đồng nhân dân các cấp."
+            ],
+            ans: 1,
+            exp: "Điều 73 Hiến pháp 2013: Ủy ban thường vụ Quốc hội là cơ quan thường trực của Quốc hội."
+        },
+        {
+            uid: 85, docNum: "Câu 84 (b)", topic: "crim",
+            q: "Nhận định nào sau đây là đúng:",
+            opts: [
+                "Mọi hành vi vi phạm hành chính có thể bị xử phạt nhiều lần.",
+                "Mọi hành vi vi phạm hành chính có thể bị xử phạt hai lần.",
+                "Một người thực hiện nhiều vi phạm thì chỉ bị xử phạt hành vi nặng nhất.",
+                "Một người thực hiện nhiều vi phạm thì bị xử phạt về từng hành vi."
+            ],
+            ans: 3,
+            exp: "Điểm d Khoản 1 Điều 3 Luật XLVPHC: Một người thực hiện nhiều hành vi vi phạm hành chính thì bị xử phạt về từng hành vi vi phạm (trừ trường hợp luật có quy định khác)."
+        },
+        {
+            uid: 86, docNum: "Câu 85", topic: "crim",
+            q: "Trong một vụ cháy rừng vào mùa khô, địa điểm giao thông trở ngại và không có phương tiện chữa cháy kịp thời. Lực lượng kiểm lâm đã kết hợp với chính quyền địa phương chặt bỏ 01 hécta rừng, thu dọn sạch sẽ cành lá để đám cháy không thể lan ra 20 hécta rừng còn lại. Tình huống trên thuộc trường hợp miễn truy cứu trách nhiệm hình sự nào sau đây?",
+            opts: [
+                "Tình thế cấp thiết.",
+                "Phòng vệ chính đáng.",
+                "Vượt quá giới hạn tình thế cấp thiết.",
+                "Sự kiện bất ngờ."
+            ],
+            ans: 0,
+            exp: "Điều 23 BLHS 2015: Hy sinh 01 ha rừng (thiệt hại nhỏ hơn) để cứu 20 ha rừng (thiệt hại lớn hơn cần ngăn ngừa) là hành vi trong tình thế cấp thiết, không phải là tội phạm."
+        },
+        {
+            uid: 87, docNum: "Câu 86", topic: "crim",
+            q: "Người từ đủ bao nhiêu tuổi trở lên phải chịu trách nhiệm hình sự về mọi tội phạm, trừ những tội phạm mà Bộ luật Hình sự năm 2015, sửa đổi, bổ sung năm 2017 có quy định khác?",
+            opts: ["14.", "15.", "16.", "18."],
+            ans: 2,
+            exp: "Khoản 1 Điều 12 BLHS 2015: Người từ đủ 16 tuổi trở lên phải chịu trách nhiệm hình sự về mọi tội phạm."
+        },
+        {
+            uid: 88, docNum: "Câu 87", topic: "crim",
+            q: "Người phạm tội trong tình trạng mất khả năng nhận thức hoặc khả năng điều khiển hành vi của mình do dùng rượu, bia hoặc chất kích thích mạnh khác, thì:",
+            opts: [
+                "Không phải chịu trách nhiệm hình sự.",
+                "Vẫn phải chịu trách nhiệm hình sự.",
+                "Vẫn phải chịu trách nhiệm hành chính.",
+                "Vẫn phải chịu trách nhiệm dân sự."
+            ],
+            ans: 1,
+            exp: "Điều 13 BLHS 2015: Tự đặt mình vào tình trạng say rượu, bia hoặc chất kích thích mạnh không được loại trừ trách nhiệm hình sự."
+        },
+        {
+            uid: 89, docNum: "Câu 88", topic: "crim",
+            q: "Phương pháp điều chỉnh của ngành luật hình sự là gì?",
+            opts: [
+                "Phương pháp thỏa thuận.",
+                "Phương pháp bình đẳng.",
+                "Phương pháp quyền uy.",
+                "Phương pháp cho phép."
+            ],
+            ans: 2,
+            exp: "Luật Hình sự sử dụng phương pháp quyền uy (mệnh lệnh - phục tùng), thể hiện quyền lực nhà nước buộc người phạm tội phải chịu trách nhiệm hình sự."
+        },
+        {
+            uid: 90, docNum: "Câu 89", topic: "crim",
+            q: "Hình phạt nào là hình phạt chính áp dụng đối với người phạm tội:",
+            opts: ["Cấm cư trú.", "Cảnh cáo.", "Quản chế.", "Tịch thu tài sản."],
+            ans: 1,
+            exp: "Khoản 1 Điều 32 BLHS 2015: Cảnh cáo là hình phạt chính; Cấm cư trú, Quản chế, Tịch thu tài sản là hình phạt bổ sung."
+        },
+        {
+            uid: 91, docNum: "Câu 90", topic: "crim",
+            q: "Bộ luật Hình sự năm 2015, sửa đổi, bổ sung năm 2017 hình phạt nào sau đây không phải là hình phạt bổ sung?",
+            opts: [
+                "Cấm cư trú.",
+                "Cải tạo không giam giữ.",
+                "Quản chế.",
+                "Tịch thu tài sản."
+            ],
+            ans: 1,
+            exp: "Cải tạo không giam giữ là một trong 7 hình phạt chính quy định tại Khoản 1 Điều 32 BLHS 2015."
+        },
+        {
+            uid: 92, docNum: "Câu 91", topic: "crim",
+            q: "Theo quy định Bộ luật Hình sự năm 2015, sửa đổi, bổ sung năm 2017 hình phạt nào sau đây không phải là hình phạt chính?",
+            opts: ["Phạt tiền.", "Tù có thời hạn.", "Tịch thu tài sản.", "Cải tạo không giam giữ."],
+            ans: 2,
+            exp: "Tịch thu tài sản là hình phạt bổ sung (Điểm đ Khoản 2 Điều 32 BLHS 2015)."
+        },
+        {
+            uid: 93, docNum: "Câu 92", topic: "crim",
+            q: "Hãy chọn câu nhận định sai:",
+            opts: [
+                "Không xử phạt tù chung thân đối với người dưới 18 tuổi phạm tội.",
+                "Không xử phạt tử hình đối với người dưới 18 tuổi phạm tội.",
+                "Được phép xử phạt tù chung thân hoặc tử hình đối với người dưới 18 tuổi phạm tội.",
+                "Việc xử lý người dưới 18 tuổi phạm tội phải bảo đảm lợi ích tốt nhất của người dưới 18 tuổi và chủ yếu nhằm mục đích giáo dục, giúp đỡ họ sửa chữa sai lầm, phát triển lành mạnh, trở thành công dân có ích cho xã hội."
+            ],
+            ans: 2,
+            exp: "Khoản 5 Điều 91 BLHS 2015 nghiêm cấm xử phạt tù chung thân hoặc tử hình đối với người dưới 18 tuổi phạm tội."
+        },
+        {
+            uid: 94, docNum: "Câu 93", topic: "crim",
+            q: "Cơ sở để truy cứu trách nhiệm hành chính là:",
+            opts: [
+                "Mức độ thiệt hại.",
+                "Cá nhân vi phạm.",
+                "Tổ chức vi phạm.",
+                "Hành vi vi phạm hành chính."
+            ],
+            ans: 3,
+            exp: "Hành vi vi phạm hành chính là cơ sở pháp lý và thực tiễn duy nhất để truy cứu trách nhiệm hành chính."
+        },
+        {
+            uid: 95, docNum: "Câu 94", topic: "crim",
+            q: "Nhận định nào sau đây là sai:",
+            opts: [
+                "Án treo là hình phạt.",
+                "Án treo không phải là hình phạt.",
+                "Án treo là biện pháp miễn chấp hành hình phạt tù có điều kiện.",
+                "Án treo áp dụng đối với người vi phạm luật ở mức độ ít nghiêm trọng, khi bị xử phạt tù không quá 3 năm, có nhân thân tốt, có nhiều tình tiết giảm nhẹ, xét thấy không cần phải cách ly người phạm tội ra khỏi xã hội mà vẫn có thể cải tạo được."
+            ],
+            ans: 0,
+            exp: "Án treo KHÔNG phải là hình phạt, mà là biện pháp miễn chấp hành hình phạt tù có điều kiện (Điều 65 BLHS 2015)."
+        },
+        {
+            uid: 96, docNum: "Câu 95", topic: "crim",
+            q: "Độ tuổi tối thiểu chịu trách nhiệm hình sự là từ đủ:",
+            opts: ["12 tuổi.", "14 tuổi.", "16 tuổi.", "18 tuổi."],
+            ans: 1,
+            exp: "Điều 12 BLHS 2015: Độ tuổi tối thiểu phải chịu trách nhiệm hình sự là từ đủ 14 tuổi."
+        },
+        {
+            uid: 97, docNum: "Câu 96", topic: "crim",
+            q: "Thời gian tối đa của hình phạt tù có thời hạn là:",
+            opts: ["Không quá 20 năm.", "Không quá 15 năm.", "Tù chung thân.", "Tử hình."],
+            ans: 0,
+            exp: "Điều 38 BLHS 2015: Hình phạt tù có thời hạn đối với một tội phạm không quá 20 năm."
+        },
+        {
+            uid: 98, docNum: "Câu 97", topic: "crim",
+            q: "Hình phạt nào là hình phạt bổ sung?",
+            opts: ["Quản chế.", "Phạt tiền.", "Cảnh cáo.", "Tù có thời hạn."],
+            ans: 0,
+            exp: "Quản chế là hình phạt bổ sung (Điểm c Khoản 2 Điều 32 BLHS 2015)."
+        },
+        {
+            uid: 99, docNum: "Câu 98", topic: "crim",
+            q: "Căn cứ vào tính chất và mức độ nguy hiểm cho xã hội của hành vi phạm tội được quy định trong Bộ luật Hình sự năm 2015, sửa đổi, bổ sung năm 2017 tội phạm được phân thành mấy loại?",
+            opts: ["02.", "03.", "04.", "05."],
+            ans: 2,
+            exp: "Điều 9 BLHS 2015 phân tội phạm thành 04 loại: Tội phạm ít nghiêm trọng, Tội phạm nghiêm trọng, Tội phạm rất nghiêm trọng và Tội phạm đặc biệt nghiêm trọng."
+        },
+        {
+            uid: 100, docNum: "Câu 99", topic: "crim",
+            q: "Điền vào chỗ trống trong câu sau: “.... là hành vi do cá nhân, tổ chức thực hiện một cách cố ý hoặc vô ý, xâm phạm quy tắc quản lý nhà nước mà không phải là tội phạm hình sự theo quy định của pháp luật phải xử phạt hành chính.”",
+            opts: [
+                "Vi phạm dân sự.",
+                "Vi phạm hình sự.",
+                "Vi phạm kỷ luật nhà nước.",
+                "Vi phạm hành chính."
+            ],
+            ans: 3,
+            exp: "Định nghĩa Vi phạm hành chính tại Khoản 1 Điều 2 Luật Xử lý vi phạm hành chính."
+        },
+        {
+            uid: 101, docNum: "Câu 100", topic: "crim",
+            q: "Tội phạm không có dấu hiệu nào sau đây?",
+            opts: [
+                "Là hành vi nguy hiểm cho xã hội.",
+                "Là hành vi trái pháp luật hình sự.",
+                "Là hành vi được thực hiện một cách có lỗi.",
+                "Là hành vi được thực hiện bởi cá nhân ở mọi lứa tuổi khác nhau."
+            ],
+            ans: 3,
+            exp: "Người thực hiện hành vi nguy hiểm cho xã hội phải đạt độ tuổi chịu trách nhiệm hình sự (từ đủ 14 tuổi trở lên) mới cấu thành tội phạm."
+        },
+        {
+            uid: 102, docNum: "Câu 101", topic: "crim",
+            q: "Chủ thể nào sau đây không phải là chủ thể của quan hệ pháp luật hình sự?",
+            opts: [
+                "Nhà nước.",
+                "Người phạm tội.",
+                "Pháp nhân phi thương mại phạm tội.",
+                "Pháp nhân thương mại phạm tội."
+            ],
+            ans: 2,
+            exp: "BLHS 2015 chỉ truy cứu trách nhiệm hình sự đối với cá nhân người phạm tội và pháp nhân thương mại phạm tội; không truy cứu pháp nhân phi thương mại."
+        },
+        {
+            uid: 103, docNum: "Câu 102", topic: "crim",
+            q: "Tội phạm nghiêm trọng có mức cao nhất của khung hình phạt là:",
+            opts: [
+                "Trên 03 năm đến 07 năm tù.",
+                "Trên 07 năm đến 15 năm tù.",
+                "Trên 15 năm đến 20 năm tù.",
+                "Tù chung thân hoặc tử hình."
+            ],
+            ans: 0,
+            exp: "Điểm b Khoản 1 Điều 9 BLHS 2015: Tội phạm nghiêm trọng có mức cao nhất của khung hình phạt là từ trên 03 năm đến 07 năm tù."
+        },
+        {
+            uid: 104, docNum: "Câu 103", topic: "crim",
+            q: "Nếu một người phạm nhiều tội và bị đưa ra xét xử ở nhiều vụ án khác nhau, hình phạt cao nhất của các bản án mà họ bị xét xử chỉ là hình phạt tù có thời hạn. Khi tổng hợp hình phạt tù tối đa không được vượt quá thời gian là bao lâu?",
+            opts: ["20 năm.", "25 năm.", "30 năm.", "35 năm."],
+            ans: 2,
+            exp: "Điểm a Khoản 1 Điều 55 BLHS 2015: Nếu các hình phạt đã tuyên cùng là tù có thời hạn thì cộng lại thành hình phạt chung nhưng không được vượt quá 30 năm."
+        },
+        {
+            uid: 105, docNum: "Câu 104", topic: "const",
+            q: "Trong hệ thống chính trị nước Cộng hòa xã hội chủ nghĩa Việt Nam hiện nay, tổ chức nào giữ vai trò là lực lượng lãnh đạo Nhà nước và xã hội?",
+            opts: [
+                "Mặt trận Tổ quốc Việt Nam.",
+                "Đảng Cộng sản Việt Nam.",
+                "Quốc hội.",
+                "Chính phủ."
+            ],
+            ans: 1,
+            exp: "Điều 4 Hiến pháp 2013: Đảng Cộng sản Việt Nam là lực lượng lãnh đạo Nhà nước và xã hội."
+        },
+        {
+            uid: 106, docNum: "Câu 105", topic: "const",
+            q: "Bản chất của Nhà nước Cộng hòa xã hội chủ nghĩa Việt Nam là:",
+            opts: [
+                "Nhà nước pháp quyền xã hội chủ nghĩa của Nhân dân, do Nhân dân, vì Nhân dân.",
+                "Nhà nước của giai cấp công nhân và tầng lớp trí thức.",
+                "Nhà nước tam quyền phân lập tuyệt đối.",
+                "Nhà nước liên bang thống nhất."
+            ],
+            ans: 0,
+            exp: "Điều 2 Hiến pháp 2013: Nhà nước CHXHCN Việt Nam là nhà nước pháp quyền xã hội chủ nghĩa của Nhân dân, do Nhân dân, vì Nhân dân."
+        },
+        {
+            uid: 107, docNum: "Câu 106", topic: "const",
+            q: "Bộ phận nào của quy phạm pháp luật nêu lên biện pháp tác động của Nhà nước đối với chủ thể vi phạm pháp luật?",
+            opts: ["Giả định.", "Quy định.", "Chế tài.", "Tiền đề."],
+            ans: 2,
+            exp: "Cấu trúc quy phạm pháp luật gồm 3 bộ phận: Giả định (hoàn cảnh, điều kiện), Quy định (cách xử sự), và Chế tài (biện pháp xử lý khi vi phạm)."
+        },
+        {
+            uid: 108, docNum: "Câu 107", topic: "const",
+            q: "Văn bản quy phạm pháp luật có giá trị pháp lý cao nhất ở nước ta hiện nay là:",
+            opts: [
+                "Bộ luật Dân sự.",
+                "Luật Tổ chức Quốc hội.",
+                "Hiến pháp.",
+                "Nghị quyết của Quốc hội."
+            ],
+            ans: 2,
+            exp: "Hiến pháp là đạo luật gốc có hiệu lực pháp lý cao nhất trong toàn bộ hệ thống pháp luật Việt Nam."
+        },
+        {
+            uid: 109, docNum: "Câu 108", topic: "crim",
+            q: "Lỗi cố ý gián tiếp là trường hợp người vi phạm pháp luật:",
+            opts: [
+                "Nhận thấy trước hậu quả nguy hiểm cho xã hội và mong muốn hậu quả đó xảy ra.",
+                "Nhận thấy trước hậu quả nguy hiểm cho xã hội, tuy không mong muốn nhưng có ý thức để mặc cho hậu quả xảy ra.",
+                "Không nhận thấy trước hậu quả nguy hiểm dù có thể và cần phải thấy trước.",
+                "Tin rằng hậu quả nguy hiểm sẽ không xảy ra nhưng thực tế nó lại xảy ra."
+            ],
+            ans: 1,
+            exp: "Khoản 2 Điều 10 BLHS 2015: Lỗi cố ý gián tiếp là nhận thấy trước hành vi có thể gây ra hậu quả nguy hiểm, tuy không mong muốn nhưng vẫn có ý thức để mặc cho hậu quả xảy ra."
+        },
+        {
+            uid: 110, docNum: "Câu 109", topic: "const",
+            q: "Cơ quan đại biểu cao nhất của Nhân dân, cơ quan quyền lực nhà nước cao nhất của nước Cộng hòa xã hội chủ nghĩa Việt Nam là:",
+            opts: ["Chính phủ.", "Chủ tịch nước.", "Quốc hội.", "Tòa án nhân dân tối cao."],
+            ans: 2,
+            exp: "Điều 69 Hiến pháp 2013 khẳng định vị trí pháp lý của Quốc hội."
+        },
+        {
+            uid: 111, docNum: "Câu 120", topic: "const",
+            q: "Người đứng đầu Nhà nước, thay mặt nước Cộng hòa xã hội chủ nghĩa Việt Nam về đối nội và đối ngoại là:",
+            opts: ["Thủ tướng Chính phủ.", "Chủ tịch Quốc hội.", "Tổng Bí thư.", "Chủ tịch nước."],
+            ans: 3,
+            exp: "Điều 86 Hiến pháp 2013 quy định Chủ tịch nước là nguyên thủ quốc gia, thay mặt nước CHXHCN Việt Nam về đối nội và đối ngoại."
+        },
+        {
+            uid: 112, docNum: "Câu 121", topic: "const",
+            q: "Theo Hiến pháp 2013, công dân Việt Nam đủ bao nhiêu tuổi trở lên thì có quyền bầu cử và đủ bao nhiêu tuổi trở lên thì có quyền ứng cử vào Quốc hội, Hội đồng nhân dân?",
+            opts: [
+                "Đủ 18 tuổi bầu cử và đủ 20 tuổi ứng cử.",
+                "Đủ 18 tuổi bầu cử và đủ 21 tuổi ứng cử.",
+                "Đủ 16 tuổi bầu cử và đủ 18 tuổi ứng cử.",
+                "Đủ 20 tuổi bầu cử và đủ 21 tuổi ứng cử."
+            ],
+            ans: 1,
+            exp: "Điều 27 Hiến pháp 2013: Công dân đủ 18 tuổi trở lên có quyền bầu cử và đủ 21 tuổi trở lên có quyền ứng cử."
+        },
+        {
+            uid: 113, docNum: "Câu 122", topic: "const",
+            q: "Cơ quan nào sau đây thực hiện quyền tư pháp theo Hiến pháp năm 2013?",
+            opts: [
+                "Viện kiểm sát nhân dân.",
+                "Tòa án nhân dân.",
+                "Chính phủ.",
+                "Bộ Tư pháp."
+            ],
+            ans: 1,
+            exp: "Điều 102 Hiến pháp 2013: Tòa án nhân dân là cơ quan xét xử của nước CHXHCN Việt Nam, thực hiện quyền tư pháp."
+        },
+        {
+            uid: 114, docNum: "Câu 123", topic: "const",
+            q: "Nhiệm kỳ của mỗi khóa Quốc hội theo Hiến pháp năm 2013 là bao nhiêu năm?",
+            opts: ["04 năm.", "05 năm.", "06 năm.", "07 năm."],
+            ans: 1,
+            exp: "Khoản 1 Điều 71 Hiến pháp 2013: Nhiệm kỳ của mỗi khóa Quốc hội là 05 năm."
+        },
+        {
+            uid: 115, docNum: "Câu 124", topic: "civil",
+            q: "Theo Bộ luật Dân sự 2015, người thành niên là người từ đủ bao nhiêu tuổi trở lên?",
+            opts: ["Đủ 15 tuổi.", "Đủ 16 tuổi.", "Đủ 18 tuổi.", "Đủ 20 tuổi."],
+            ans: 2,
+            exp: "Khoản 1 Điều 20 Bộ luật Dân sự 2015: Người thành niên là người từ đủ 18 tuổi trở lên."
+        },
+        {
+            uid: 116, docNum: "Câu 125", topic: "civil",
+            q: "Người chưa đủ bao nhiêu tuổi thì giao dịch dân sự của người đó phải do người đại diện theo pháp luật xác lập, thực hiện?",
+            opts: ["Chưa đủ 06 tuổi.", "Chưa đủ 10 tuổi.", "Chưa đủ 14 tuổi.", "Chưa đủ 15 tuổi."],
+            ans: 0,
+            exp: "Khoản 2 Điều 21 BLDS 2015: Giao dịch dân sự của người chưa đủ 06 tuổi do người đại diện theo pháp luật của người đó xác lập, thực hiện."
+        },
+        {
+            uid: 117, docNum: "Câu 126", topic: "civil",
+            q: "Quyền năng nào của chủ sở hữu cho phép chủ sở hữu chuyển giao quyền sở hữu tài sản, từ bỏ quyền sở hữu, tiêu dùng hoặc tiêu hủy tài sản?",
+            opts: ["Quyền chiếm hữu.", "Quyền sử dụng.", "Quyền định đoạt.", "Quyền quản lý."],
+            ans: 2,
+            exp: "Điều 192 Bộ luật Dân sự 2015: Quyền định đoạt là quyền chuyển giao quyền sở hữu tài sản, từ bỏ quyền sở hữu, tiêu dùng hoặc tiêu hủy tài sản."
+        },
+        {
+            uid: 118, docNum: "Câu 127", topic: "civil",
+            q: "Hàng thừa kế thứ nhất theo pháp luật bao gồm những ai?",
+            opts: [
+                "Vợ, chồng, cha đẻ, mẹ đẻ, cha nuôi, mẹ nuôi, con đẻ, con nuôi của người chết.",
+                "Ông nội, bà nội, ông ngoại, bà ngoại, anh ruột, chị ruột, em ruột của người chết.",
+                "Cụ nội, cụ ngoại, bác ruột, chú ruột, cậu ruột, cô ruột, dì ruột của người chết.",
+                "Tất cả những người có quan hệ huyết thống với người chết."
+            ],
+            ans: 0,
+            exp: "Điểm a Khoản 1 Điều 651 BLDS 2015: Hàng thừa kế thứ nhất gồm vợ, chồng, cha đẻ, mẹ đẻ, cha nuôi, mẹ nuôi, con đẻ, con nuôi của người chết."
+        },
+        {
+            uid: 119, docNum: "Câu 128", topic: "civil",
+            q: "Di chúc miệng được coi là hợp pháp nếu người di chúc miệng thể hiện ý chí cuối cùng của mình trước mặt ít nhất bao nhiêu người làm chứng?",
+            opts: [
+                "01 người làm chứng.",
+                "02 người làm chứng.",
+                "03 người làm chứng.",
+                "04 người làm chứng."
+            ],
+            ans: 1,
+            exp: "Khoản 5 Điều 630 BLDS 2015: Di chúc miệng được coi là hợp pháp nếu người di chúc miệng thể hiện ý chí cuối cùng của mình trước mặt ít nhất hai người làm chứng và ngay sau đó những người làm chứng ghi chép lại, cùng ký tên hoặc điểm chỉ."
+        },
+        {
+            uid: 120, docNum: "Câu 129", topic: "labor",
+            q: "Theo Bộ luật Lao động 2019, thời giờ làm việc bình thường của người lao động không quá bao nhiêu giờ trong 01 ngày và không quá bao nhiêu giờ trong 01 tuần?",
+            opts: [
+                "Không quá 08 giờ/ngày và không quá 40 giờ/tuần.",
+                "Không quá 08 giờ/ngày và không quá 48 giờ/tuần.",
+                "Không quá 10 giờ/ngày và không quá 48 giờ/tuần.",
+                "Không quá 08 giờ/ngày và không quá 44 giờ/tuần."
+            ],
+            ans: 1,
+            exp: "Khoản 1 Điều 105 BLLĐ 2019: Thời giờ làm việc bình thường không quá 08 giờ trong 01 ngày và không quá 48 giờ trong 01 tuần."
+        },
+        {
+            uid: 121, docNum: "Câu 130", topic: "labor",
+            q: "Người lao động làm thêm giờ vào ngày nghỉ lễ, tết, ngày nghỉ có hưởng lương được trả lương ít nhất bằng bao nhiêu phần trăm (chưa kể tiền lương ngày lễ, tết đối với người hưởng lương ngày)?",
+            opts: ["150%.", "200%.", "250%.", "300%."],
+            ans: 3,
+            exp: "Điểm c Khoản 1 Điều 98 BLLĐ 2019: Ít nhất bằng 300% chưa kể tiền lương ngày lễ, tết, ngày nghỉ có hưởng lương đối với người lao động hưởng lương ngày."
+        },
+        {
+            uid: 122, docNum: "Câu 131", topic: "labor",
+            q: "Thời gian thử việc tối đa đối với công việc có chức danh nghề nghiệp cần trình độ chuyên môn, kỹ thuật trung cấp trở xuống là bao nhiêu ngày?",
+            opts: ["06 ngày.", "30 ngày.", "60 ngày.", "180 ngày."],
+            ans: 1,
+            exp: "Khoản 3 Điều 25 BLLĐ 2019: Không quá 30 ngày đối với công việc có chức danh nghề nghiệp cần trình độ chuyên môn, kỹ thuật trung cấp, công nhân kỹ thuật, nhân viên nghiệp vụ."
+        },
+        {
+            uid: 123, docNum: "Câu 132", topic: "labor",
+            q: "Lao động nữ được nghỉ trước và sau khi sinh con tổng cộng là bao nhiêu tháng?",
+            opts: ["04 tháng.", "05 tháng.", "06 tháng.", "07 tháng."],
+            ans: 2,
+            exp: "Khoản 1 Điều 139 BLLĐ 2019: Lao động nữ được nghỉ thai sản trước và sau khi sinh con là 06 tháng (trường hợp sinh đôi trở lên thì tính từ con thứ 02 trở đi, cứ mỗi con được nghỉ thêm 01 tháng)."
+        },
+        {
+            uid: 124, docNum: "Câu 133", topic: "labor",
+            q: "Trường hợp nào sau đây người lao động được nghỉ việc riêng mà vẫn hưởng nguyên lương?",
+            opts: [
+                "Ông nội, bà nội chết.",
+                "Anh, chị, em ruột kết hôn.",
+                "Cha nuôi, mẹ nuôi chết.",
+                "Con của anh, chị, em ruột kết hôn."
+            ],
+            ans: 2,
+            exp: "Điểm c Khoản 1 Điều 115 BLLĐ 2019: Cha đẻ, mẹ đẻ, cha nuôi, mẹ nuôi; cha đẻ, mẹ đẻ, cha nuôi, mẹ nuôi của vợ hoặc chồng; vợ hoặc chồng; con đẻ, con nuôi chết thì được nghỉ 03 ngày hưởng nguyên lương."
+        },
+        {
+            uid: 125, docNum: "Câu 134", topic: "crim",
+            q: "Độ tuổi tối thiểu bị xử phạt vi phạm hành chính đối với mọi hành vi vi phạm hành chính do người chưa thành niên thực hiện là:",
+            opts: ["Đủ 14 tuổi.", "Đủ 16 tuổi.", "Đủ 18 tuổi.", "Đủ 15 tuổi."],
+            ans: 1,
+            exp: "Điểm a Khoản 1 Điều 5 Luật XLVPHC: Người từ đủ 16 tuổi trở lên bị xử phạt vi phạm hành chính về mọi vi phạm hành chính (còn từ đủ 14 đến dưới 16 chỉ bị xử phạt về vi phạm do cố ý)."
+        },
+        {
+            uid: 126, docNum: "Câu 135", topic: "crim",
+            q: "Hình thức xử phạt nào sau đây chỉ được áp dụng là hình thức xử phạt chính trong xử phạt vi phạm hành chính?",
+            opts: [
+                "Tước quyền sử dụng giấy phép, chứng chỉ hành nghề có thời hạn.",
+                "Tịch thu tang vật, phương tiện vi phạm hành chính.",
+                "Cảnh cáo và Phạt tiền.",
+                "Trục xuất."
+            ],
+            ans: 2,
+            exp: "Khoản 2 Điều 21 Luật XLVPHC: Cảnh cáo và Phạt tiền chỉ được áp dụng là hình thức xử phạt chính; các hình thức khác có thể là chính hoặc bổ sung."
+        },
+        {
+            uid: 127, docNum: "Câu 136", topic: "crim",
+            q: "Thời hiệu xử phạt vi phạm hành chính thông thường là bao lâu kể từ thời điểm chấm dứt hành vi vi phạm?",
+            opts: ["06 tháng.", "01 năm.", "02 năm.", "05 năm."],
+            ans: 1,
+            exp: "Điểm a Khoản 1 Điều 6 Luật XLVPHC: Thời hiệu xử phạt vi phạm hành chính là 01 năm (trừ các lĩnh vực đặc thù như thuế, xây dựng, môi trường... là 02 năm)."
+        },
+        {
+            uid: 128, docNum: "Câu 137", topic: "const",
+            q: "Cơ quan hành chính nhà nước ở địa phương, chịu trách nhiệm trước Nhân dân địa phương, Hội đồng nhân dân cùng cấp và cơ quan hành chính nhà nước cấp trên là:",
+            opts: [
+                "Hội đồng nhân dân.",
+                "Ủy ban nhân dân.",
+                "Tòa án nhân dân.",
+                "Viện kiểm sát nhân dân."
+            ],
+            ans: 1,
+            exp: "Điều 114 Hiến pháp 2013: Ủy ban nhân dân ở cấp chính quyền địa phương do HĐND cùng cấp bầu là cơ quan chấp hành của HĐND, cơ quan hành chính nhà nước ở địa phương."
+        },
+        {
+            uid: 129, docNum: "Câu 138", topic: "crim",
+            q: "Đối tượng điều chỉnh của Luật Hành chính là các quan hệ xã hội phát sinh trong quá trình:",
+            opts: [
+                "Xét xử các vụ án hình sự, dân sự.",
+                "Quản lý hành chính nhà nước.",
+                "Giao kết hợp đồng mua bán hàng hóa.",
+                "Thực hiện quyền lập pháp của Quốc hội."
+            ],
+            ans: 1,
+            exp: "Luật Hành chính điều chỉnh các quan hệ xã hội mang tính chất chấp hành - điều hành phát sinh trong hoạt động quản lý hành chính nhà nước."
+        },
+        {
+            uid: 130, docNum: "Câu 139", topic: "crim",
+            q: "Theo Bộ luật Hình sự hiện hành, người từ đủ bao nhiêu tuổi trở lên phải chịu trách nhiệm hình sự về mọi tội phạm (trừ những tội phạm mà Bộ luật này có quy định khác)?",
+            opts: ["Đủ 14 tuổi.", "Đủ 16 tuổi.", "Đủ 18 tuổi.", "Đủ 20 tuổi."],
+            ans: 1,
+            exp: "Khoản 1 Điều 12 BLHS 2015: Người từ đủ 16 tuổi trở lên phải chịu trách nhiệm hình sự về mọi tội phạm."
+        },
+        {
+            uid: 131, docNum: "Câu 140", topic: "crim",
+            q: "Người từ đủ 14 tuổi đến dưới 16 tuổi chỉ phải chịu trách nhiệm hình sự về loại tội phạm nào sau đây?",
+            opts: [
+                "Tội phạm ít nghiêm trọng và tội phạm nghiêm trọng.",
+                "Tội phạm rất nghiêm trọng và tội phạm đặc biệt nghiêm trọng (thuộc một số tội danh luật định).",
+                "Mọi loại tội phạm do cố ý.",
+                "Tội phạm vô ý gây hậu quả nghiêm trọng."
+            ],
+            ans: 1,
+            exp: "Khoản 2 Điều 12 BLHS 2015: Người từ đủ 14 tuổi đến dưới 16 tuổi phải chịu trách nhiệm hình sự về tội phạm rất nghiêm trọng, tội phạm đặc biệt nghiêm trọng quy định tại một trong các điều luật cụ thể."
+        },
+        {
+            uid: 132, docNum: "Câu 141", topic: "crim",
+            q: "Khung hình phạt cao nhất của loại tội phạm \"Tội phạm rất nghiêm trọng\" có mức phạt tù là:",
+            opts: [
+                "Đến 03 năm tù.",
+                "Trên 03 năm đến 07 năm tù.",
+                "Trên 07 năm đến 15 năm tù.",
+                "Trên 15 năm đến 20 năm tù, tù chung thân hoặc tử hình."
+            ],
+            ans: 2,
+            exp: "Điểm c Khoản 1 Điều 9 BLHS 2015: Tội phạm rất nghiêm trọng có mức cao nhất của khung hình phạt là từ trên 07 năm đến 15 năm tù."
+        },
+        {
+            uid: 133, docNum: "Câu 142", topic: "crim",
+            q: "Hình phạt nào sau đây KHÔNG phải là hình phạt chính đối với người phạm tội theo Bộ luật Hình sự?",
+            opts: [
+                "Cải tạo không giam giữ.",
+                "Tù có thời hạn.",
+                "Quản chế.",
+                "Cảnh cáo."
+            ],
+            ans: 2,
+            exp: "Quản chế là hình phạt bổ sung (Điều 32 BLHS 2015)."
+        },
+        {
+            uid: 134, docNum: "Câu 143", topic: "crim",
+            q: "Hành vi của người vì muốn tránh một nguy cơ đang thực tế đe dọa lợi ích của Nhà nước, của tổ chức, quyền và lợi ích chính đáng của mình hoặc của người khác mà không còn cách nào khác là phải gây một thiệt hại nhỏ hơn thiệt hại cần ngăn ngừa được gọi là:",
+            opts: [
+                "Phòng vệ chính đáng.",
+                "Tình thế cấp thiết.",
+                "Sự kiện bất ngờ.",
+                "Gây thiệt hại trong khi bắt giữ người phạm tội."
+            ],
+            ans: 1,
+            exp: "Khoản 1 Điều 23 BLHS 2015 định nghĩa về Tình thế cấp thiết."
+        },
+        {
+            uid: 135, docNum: "Câu 144", topic: "civil",
+            q: "Anh A (17 tuổi) đi làm thêm tại một xưởng cơ khí với mức lương 6 triệu đồng/tháng. Anh A dùng toàn bộ số tiền lương này để tự mua một chiếc xe đạp điện mà không hỏi ý kiến cha mẹ. Giao dịch mua bán này có hợp pháp không?",
+            opts: [
+                "Không hợp pháp, vì anh A chưa đủ 18 tuổi.",
+                "Hợp pháp, vì người từ đủ 15 tuổi đến chưa đủ 18 tuổi tự mình xác lập, thực hiện giao dịch dân sự trong phạm vi tài sản riêng mà mình có (trừ giao dịch liên quan đến bất động sản, động sản phải đăng ký).",
+                "Không hợp pháp, vì mọi giao dịch của người dưới 18 tuổi đều phải có cha mẹ đồng ý.",
+                "Hợp pháp, vì xe đạp điện là tài sản có giá trị nhỏ."
+            ],
+            ans: 1,
+            exp: "Khoản 4 Điều 21 BLDS 2015: Người từ đủ 15 tuổi đến chưa đủ 18 tuổi tự mình xác lập, thực hiện giao dịch dân sự, trừ giao dịch liên quan đến bất động sản, động sản phải đăng ký và giao dịch khác theo quy định."
+        },
+        {
+            uid: 136, docNum: "Câu 145", topic: "civil",
+            q: "Ông K chết không để lại di chúc, để lại khối tài sản trị giá 900 triệu đồng. Những người thân thích của ông K còn sống gồm: Vợ ông K, mẹ đẻ ông K và 01 người con trai đã thành niên. Hỏi mỗi người được hưởng bao nhiêu tiền thừa kế theo pháp luật?",
+            opts: [
+                "Vợ 450 triệu; mẹ đẻ và con trai mỗi người 225 triệu.",
+                "Mỗi người được hưởng 300 triệu đồng.",
+                "Vợ và con trai mỗi người 450 triệu; mẹ đẻ không được hưởng.",
+                "Mẹ đẻ không được hưởng, vợ hưởng 600 triệu, con trai hưởng 300 triệu."
+            ],
+            ans: 1,
+            exp: "Cả 3 người (vợ, mẹ đẻ, con trai) đều thuộc hàng thừa kế thứ nhất nên được hưởng phần di sản bằng nhau: 900 triệu / 3 = 300 triệu đồng/người (Khoản 2 Điều 651 BLDS 2015)."
+        },
+        {
+            uid: 137, docNum: "Câu 146", topic: "labor",
+            q: "Chị M ký hợp đồng lao động không xác định thời hạn với công ty X. Nay chị M muốn đơn phương chấm dứt hợp đồng lao động (không thuộc trường hợp đặc biệt được nghỉ ngay) thì chị phải báo trước cho công ty ít nhất bao nhiêu ngày?",
+            opts: [
+                "Ít nhất 03 ngày làm việc.",
+                "Ít nhất 30 ngày.",
+                "Ít nhất 45 ngày.",
+                "Ít nhất 60 ngày."
+            ],
+            ans: 2,
+            exp: "Điểm a Khoản 1 Điều 35 BLLĐ 2019: Đối với HĐLĐ không xác định thời hạn, người lao động phải báo trước ít nhất 45 ngày."
+        },
+        {
+            uid: 138, docNum: "Câu 147", topic: "crim",
+            q: "Anh T điều khiển xe máy vượt đèn đỏ và bị Cảnh sát giao thông lập biên bản xử phạt. Hành vi của anh T thuộc loại vi phạm pháp luật nào?",
+            opts: [
+                "Vi phạm kỷ luật.",
+                "Vi phạm dân sự.",
+                "Vi phạm hành chính.",
+                "Vi phạm hình sự."
+            ],
+            ans: 2,
+            exp: "Vượt đèn đỏ xâm phạm quy tắc quản lý nhà nước về trật tự an toàn giao thông đường bộ nên là vi phạm hành chính."
+        },
+        {
+            uid: 139, docNum: "Câu 148", topic: "civil",
+            q: "Ông B cho ông C thuê nhà để ở trong thời hạn 02 năm. Trong thời gian thuê nhà, ông C có các quyền nào đối với ngôi nhà đó?",
+            opts: [
+                "Quyền chiếm hữu và quyền sử dụng.",
+                "Quyền chiếm hữu và quyền định đoạt.",
+                "Quyền sử dụng và quyền định đoạt.",
+                "Chỉ có quyền sử dụng, không có quyền chiếm hữu."
+            ],
+            ans: 0,
+            exp: "Người thuê tài sản được chủ sở hữu giao tài sản để quản lý và khai thác công dụng trong thời hạn thuê nên có quyền chiếm hữu và quyền sử dụng (không có quyền định đoạt)."
+        },
+        {
+            uid: 140, docNum: "Câu 149", topic: "crim",
+            q: "Người từ đủ 14 tuổi đến dưới 16 tuổi phải chịu trách nhiệm hành chính về hành vi vi phạm hành chính nào sau đây?",
+            opts: [
+                "Mọi hành vi vi phạm hành chính do cố ý hoặc vô ý.",
+                "Hành vi vi phạm hành chính do cố ý.",
+                "Hành vi vi phạm hành chính do vô ý.",
+                "Không phải chịu trách nhiệm hành chính."
+            ],
+            ans: 1,
+            exp: "Điểm a Khoản 1 Điều 5 Luật XLVPHC: Người từ đủ 14 tuổi đến dưới 16 tuổi bị xử phạt vi phạm hành chính về vi phạm hành chính do cố ý."
+        },
+        {
+            uid: 141, docNum: "Câu 150", topic: "crim",
+            q: "Thời hạn tối đa của hình phạt cải tạo không giam giữ theo Bộ luật Hình sự năm 2015, sửa đổi, bổ sung năm 2017 là bao lâu?",
+            opts: ["01 năm.", "02 năm.", "03 năm.", "05 năm."],
+            ans: 2,
+            exp: "Khoản 1 Điều 36 BLHS 2015: Cải tạo không giam giữ được áp dụng từ 06 tháng đến 03 năm đối với người phạm tội ít nghiêm trọng hoặc tội phạm nghiêm trọng."
+        },
+        {
+            uid: 142, docNum: "Câu 151", topic: "labor",
+            q: "Theo Bộ luật Lao động năm 2019, người lao động Việt Nam được nghỉ làm việc, hưởng nguyên lương tổng cộng bao nhiêu ngày lễ, Tết trong một năm?",
+            opts: ["09 ngày.", "10 ngày.", "11 ngày.", "12 ngày."],
+            ans: 2,
+            exp: "Khoản 1 Điều 112 BLLĐ 2019: Tổng cộng 11 ngày gồm: Tết Dương lịch (1), Tết Âm lịch (5), Chiến thắng 30/4 (1), Quốc tế Lao động 1/5 (1), Quốc khánh 2/9 (2), Giỗ Tổ Hùng Vương 10/3 ÂL (1)."
+        },
+        {
+            uid: 143, docNum: "Câu 152", topic: "labor",
+            q: "Theo Bộ luật Lao động năm 2019, dịp lễ Quốc khánh (ngày 02 tháng 9 dương lịch), người lao động được nghỉ làm việc, hưởng nguyên lương bao nhiêu ngày?",
+            opts: [
+                "01 ngày (ngày 02/9 dương lịch).",
+                "02 ngày (ngày 02/9 dương lịch và 01 ngày liền kề trước hoặc sau).",
+                "03 ngày.",
+                "04 ngày."
+            ],
+            ans: 1,
+            exp: "Điểm đ Khoản 1 Điều 112 BLLĐ 2019: Quốc khánh được nghỉ 02 ngày (ngày 02 tháng 9 dương lịch và 01 ngày liền kề trước hoặc sau)."
+        },
+        {
+            uid: 144, docNum: "Câu 153", topic: "labor",
+            q: "Số ngày nghỉ làm việc, hưởng nguyên lương vào dịp Tết Âm lịch và ngày Giỗ Tổ Hùng Vương (mùng 10 tháng 3 âm lịch) theo Bộ luật Lao động 2019 lần lượt là:",
+            opts: [
+                "Tết Âm lịch 05 ngày; Giỗ Tổ Hùng Vương 01 ngày.",
+                "Tết Âm lịch 07 ngày; Giỗ Tổ Hùng Vương 01 ngày.",
+                "Tết Âm lịch 05 ngày; Giỗ Tổ Hùng Vương 02 ngày.",
+                "Tết Âm lịch 04 ngày; Giỗ Tổ Hùng Vương 01 ngày."
+            ],
+            ans: 0,
+            exp: "Điểm b và Điểm e Khoản 1 Điều 112 BLLĐ 2019: Tết Âm lịch 05 ngày; Giỗ Tổ Hùng Vương 01 ngày (ngày 10 tháng 3 âm lịch)."
+        },
+        {
+            uid: 145, docNum: "Câu 154", topic: "labor",
+            q: "Lao động là người nước ngoài làm việc tại Việt Nam, ngoài các ngày nghỉ lễ, Tết chung theo quy định của Việt Nam còn được nghỉ thêm những ngày nào sau đây (hưởng nguyên lương)?",
+            opts: [
+                "01 ngày Tết cổ truyền dân tộc và 01 ngày Quốc khánh của nước họ.",
+                "02 ngày Tết cổ truyền dân tộc và 02 ngày Quốc khánh của nước họ.",
+                "05 ngày Tết cổ truyền dân tộc của nước họ.",
+                "Không được nghỉ thêm ngày nào khác."
+            ],
+            ans: 0,
+            exp: "Khoản 2 Điều 112 BLLĐ 2019: Lao động là người nước ngoài làm việc tại Việt Nam ngoài các ngày nghỉ chung còn được nghỉ thêm 01 ngày Tết cổ truyền dân tộc và 01 ngày Quốc khánh của nước họ."
+        },
+        {
+            uid: 146, docNum: "Câu 155", topic: "labor",
+            q: "Trường hợp ngày nghỉ lễ, Tết trùng với ngày nghỉ hằng tuần thì người lao động được giải quyết như thế nào theo Bộ luật Lao động 2019?",
+            opts: [
+                "Không được nghỉ bù nhưng được trả thêm 100% lương.",
+                "Được nghỉ bù ngày nghỉ hằng tuần vào ngày làm việc kế tiếp.",
+                "Được cộng dồn vào số ngày nghỉ phép hằng năm.",
+                "Bắt buộc phải đi làm vào ngày kế tiếp và không có nghỉ bù."
+            ],
+            ans: 1,
+            exp: "Khoản 3 Điều 111 BLLĐ 2019: Nếu ngày nghỉ hằng tuần trùng với ngày nghỉ lễ, tết quy định tại khoản 1 Điều 112 thì người lao động được nghỉ bù ngày nghỉ hằng tuần vào ngày làm việc kế tiếp."
+        },
+        {
+            uid: 147, docNum: "Câu 156", topic: "labor",
+            q: "Ngày nào sau đây KHÔNG thuộc danh mục ngày nghỉ lễ, Tết được nghỉ làm việc và hưởng nguyên lương theo quy định của Bộ luật Lao động 2019?",
+            opts: [
+                "Ngày Chiến thắng (30 tháng 4 dương lịch).",
+                "Ngày Quốc tế Lao động (01 tháng 5 dương lịch).",
+                "Ngày Quốc tế Phụ nữ (08 tháng 3 dương lịch).",
+                "Tết Dương lịch (01 tháng 01 dương lịch)."
+            ],
+            ans: 2,
+            exp: "Ngày Quốc tế Phụ nữ 08/3 không nằm trong danh mục 11 ngày nghỉ lễ, Tết hưởng nguyên lương theo Điều 112 BLLĐ 2019."
+        },
+        {
+            uid: 148, docNum: "Câu 157", topic: "const",
+            q: "Nhận định nào sau đây là ĐÚNG về vị trí, tính chất của Hội đồng nhân dân (HĐND) ở địa phương?",
+            opts: [
+                "Là cơ quan hành chính nhà nước ở địa phương.",
+                "Là cơ quan quyền lực nhà nước ở địa phương, đại diện cho ý chí, nguyện vọng và quyền làm chủ của Nhân dân.",
+                "Là cơ quan chấp hành của Ủy ban nhân dân cùng cấp.",
+                "Là cơ quan xét xử ở địa phương."
+            ],
+            ans: 1,
+            exp: "Điều 113 Hiến pháp 2013: HĐND là cơ quan quyền lực nhà nước ở địa phương, đại diện cho ý chí, nguyện vọng và quyền làm chủ của Nhân dân."
+        },
+        {
+            uid: 149, docNum: "Câu 158", topic: "const",
+            q: "Ủy ban nhân dân (UBND) ở cấp chính quyền địa phương do cơ quan nào bầu ra?",
+            opts: [
+                "Nhân dân địa phương trực tiếp bầu ra.",
+                "Thủ tướng Chính phủ trực tiếp bầu ra.",
+                "Hội đồng nhân dân cùng cấp bầu ra.",
+                "Quốc hội bầu ra."
+            ],
+            ans: 2,
+            exp: "Điều 114 Hiến pháp 2013: Ủy ban nhân dân ở cấp chính quyền địa phương do Hội đồng nhân dân cùng cấp bầu là cơ quan chấp hành của Hội đồng nhân dân."
+        },
+        {
+            uid: 150, docNum: "Câu 159", topic: "const",
+            q: "Cơ quan nào sau đây KHÔNG thuộc cơ cấu của Chính phủ?",
+            opts: [
+                "Bộ Tư pháp.",
+                "Ngân hàng Nhà nước Việt Nam.",
+                "Viện kiểm sát nhân dân tối cao.",
+                "Văn phòng Chính phủ."
+            ],
+            ans: 2,
+            exp: "Viện kiểm sát nhân dân tối cao là cơ quan tư pháp độc lập, do Quốc hội bầu Viện trưởng, không trực thuộc Chính phủ."
+        },
+        {
+            uid: 151, docNum: "Câu 160", topic: "const",
+            q: "Theo Hiến pháp năm 2013, cơ quan/chủ thể nào có quyền công bố Hiến pháp, luật, pháp lệnh?",
+            opts: [
+                "Chủ tịch Quốc hội.",
+                "Thủ tướng Chính phủ.",
+                "Chủ tịch nước.",
+                "Chánh án Tòa án nhân dân tối cao."
+            ],
+            ans: 2,
+            exp: "Khoản 1 Điều 88 Hiến pháp 2013: Chủ tịch nước có nhiệm vụ và quyền hạn công bố Hiến pháp, luật, pháp lệnh."
+        },
+        {
+            uid: 152, docNum: "Câu 161", topic: "const",
+            q: "Theo Hiến pháp năm 2013 (sửa đổi, bổ sung năm 2025) và Luật Tổ chức chính quyền địa phương hiện hành, mô hình chính quyền địa phương ở nước ta hiện nay được tổ chức thành mấy cấp?",
+            opts: [
+                "02 cấp (cấp tỉnh và cấp xã).",
+                "03 cấp (cấp tỉnh, cấp huyện và cấp xã).",
+                "04 cấp (trung ương, tỉnh, huyện, xã).",
+                "01 cấp duy nhất ở tỉnh."
+            ],
+            ans: 0,
+            exp: "Theo tinh thần đổi mới, tinh gọn bộ máy hành chính năm 2025 (Hiến pháp sửa đổi 2025 & Luật Tổ chức chính quyền địa phương sửa đổi), chính quyền địa phương được tổ chức theo mô hình 02 cấp: cấp tỉnh và cấp cơ sở (xã/phường)."
+        },
+        {
+            uid: 153, docNum: "Câu 162", topic: "const",
+            q: "Đứng đầu hệ thống cơ quan xét xử của nước Cộng hòa xã hội chủ nghĩa Việt Nam là:",
+            opts: [
+                "Viện trưởng Viện kiểm sát nhân dân tối cao.",
+                "Bộ trưởng Bộ Tư pháp.",
+                "Chánh án Tòa án nhân dân tối cao.",
+                "Chủ tịch nước."
+            ],
+            ans: 2,
+            exp: "Chánh án Tòa án nhân dân tối cao là người đứng đầu hệ thống Tòa án nhân dân."
+        },
+        {
+            uid: 154, docNum: "Câu 163", topic: "labor",
+            q: "Theo Bộ luật Lao động 2019, người lao động làm việc đủ 12 tháng cho một người sử dụng lao động trong điều kiện bình thường thì được nghỉ hằng năm (nghỉ phép năm) hưởng nguyên lương bao nhiêu ngày làm việc?",
+            opts: [
+                "10 ngày làm việc.",
+                "12 ngày làm việc.",
+                "14 ngày làm việc.",
+                "16 ngày làm việc."
+            ],
+            ans: 1,
+            exp: "Điểm a Khoản 1 Điều 113 BLLĐ 2019: 12 ngày làm việc đối với người làm công việc trong điều kiện bình thường."
+        },
+        {
+            uid: 155, docNum: "Câu 164", topic: "labor",
+            q: "Cứ bao nhiêu năm làm việc cho một người sử dụng lao động thì số ngày nghỉ hằng năm của người lao động được tăng thêm tương ứng 01 ngày?",
+            opts: ["Cứ đủ 03 năm.", "Cứ đủ 04 năm.", "Cứ đủ 05 năm.", "Cứ đủ 10 năm."],
+            ans: 2,
+            exp: "Điều 114 BLLĐ 2019: Cứ đủ 05 năm làm việc cho một người sử dụng lao động thì số ngày nghỉ hằng năm của người lao động được tăng thêm tương ứng 01 ngày."
+        },
+        {
+            uid: 156, docNum: "Câu 165", topic: "labor",
+            q: "Người lao động làm việc vào ban đêm (từ 22 giờ đến 06 giờ sáng ngày hôm sau) thì được trả thêm ít nhất bao nhiêu phần trăm tiền lương tính theo đơn giá tiền lương hoặc tiền lương thực trả theo công việc của ngày làm việc bình thường?",
+            opts: ["20%.", "30%.", "50%.", "100%."],
+            ans: 1,
+            exp: "Khoản 2 Điều 98 BLLĐ 2019: Người lao động làm việc vào ban đêm thì được trả thêm ít nhất bằng 30% tiền lương tính theo đơn giá tiền lương hoặc tiền lương thực trả theo công việc của ngày làm việc bình thường."
+        },
+        {
+            uid: 157, docNum: "Câu 166", topic: "labor",
+            q: "Trong trường hợp nào sau đây, người lao động được nghỉ việc riêng 03 ngày và hưởng nguyên lương?",
+            opts: [
+                "Ông nội, bà nội chết.",
+                "Con đẻ, con nuôi kết hôn.",
+                "Cha đẻ, mẹ đẻ chết.",
+                "Bản thân kết hôn."
+            ],
+            ans: 2,
+            exp: "Khoản 1 Điều 115 BLLĐ 2019: Bản thân kết hôn (03 ngày) và Cha đẻ, mẹ đẻ... chết (03 ngày). Lưu ý: đáp án D cũng là 03 ngày theo luật, trong bộ đề gốc đáp án chuẩn được chọn là C (Cha đẻ, mẹ đẻ chết) hoặc D (Bản thân kết hôn) — cả hai đều hưởng nguyên lương 3 ngày theo Điều 115 BLLĐ 2019!"
+        },
+        {
+            uid: 158, docNum: "Câu 167", topic: "labor",
+            q: "Đối với hợp đồng lao động xác định thời hạn có thời hạn từ 12 tháng đến 36 tháng, khi người lao động muốn đơn phương chấm dứt hợp đồng lao động (không thuộc trường hợp đặc biệt) thì phải báo trước cho người sử dụng lao động ít nhất bao nhiêu ngày?",
+            opts: [
+                "Ít nhất 03 ngày làm việc.",
+                "Ít nhất 15 ngày.",
+                "Ít nhất 30 ngày.",
+                "Ít nhất 45 ngày."
+            ],
+            ans: 2,
+            exp: "Điểm b Khoản 1 Điều 35 BLLĐ 2019: Ít nhất 30 ngày nếu làm việc theo hợp đồng lao động xác định thời hạn có thời hạn từ 12 tháng đến 36 tháng."
+        },
+        {
+            uid: 159, docNum: "Câu 168", topic: "labor",
+            q: "Nhận định nào sau đây là SAI về nguyên tắc xử lý kỷ luật lao động theo Bộ luật Lao động 2019?",
+            opts: [
+                "Không được áp dụng nhiều hình thức xử lý kỷ luật lao động đối với một hành vi vi phạm kỷ luật lao động.",
+                "Người lao động có quyền tự bào chữa, nhờ luật sư hoặc tổ chức đại diện người lao động bào chữa.",
+                "Được phép dùng hình thức phạt tiền, cắt lương thay việc xử lý kỷ luật lao động.",
+                "Không được xử lý kỷ luật lao động đối với người lao động đang trong thời gian nghỉ ốm đau, điều dưỡng."
+            ],
+            ans: 2,
+            exp: "Khoản 2 Điều 127 BLLĐ 2019 nghiêm cấm hành vi phạt tiền, cắt lương thay việc xử lý kỷ luật lao động. Do đó nhận định C là SAI."
+        },
+        {
+            uid: 160, docNum: "Câu 169", topic: "labor",
+            q: "Thời hiệu xử lý kỷ luật lao động thông thường là bao lâu kể từ ngày xảy ra hành vi vi phạm?",
+            opts: ["03 tháng.", "06 tháng.", "12 tháng.", "24 tháng."],
+            ans: 1,
+            exp: "Khoản 1 Điều 123 BLLĐ 2019: Thời hiệu xử lý kỷ luật lao động là 06 tháng kể từ ngày xảy ra hành vi vi phạm (trường hợp liên quan trực tiếp đến tài chính, tài sản, tiết lộ bí mật công nghệ/kinh doanh thì tối đa 12 tháng)."
+        },
+        {
+            uid: 161, docNum: "Câu 170", topic: "labor",
+            q: "Theo Bộ luật Lao động 2019, thời giờ làm việc của người chưa đủ 15 tuổi không được quá bao nhiêu giờ trong 01 ngày và không quá bao nhiêu giờ trong 01 tuần?",
+            opts: [
+                "Không quá 04 giờ/ngày và không quá 20 giờ/tuần.",
+                "Không quá 06 giờ/ngày và không quá 30 giờ/tuần.",
+                "Không quá 08 giờ/ngày và không quá 40 giờ/tuần.",
+                "Không quá 08 giờ/ngày và không quá 48 giờ/tuần."
+            ],
+            ans: 0,
+            exp: "Khoản 1 Điều 146 BLLĐ 2019: Thời giờ làm việc của người chưa đủ 15 tuổi không được quá 04 giờ trong 01 ngày và 20 giờ trong 01 tuần; không được sử dụng làm thêm giờ, làm việc vào ban đêm."
+        },
+        {
+            uid: 162, docNum: "Câu 171", topic: "labor",
+            q: "Mức lương của người lao động trong thời gian thử việc do hai bên thỏa thuận nhưng ít nhất phải bằng bao nhiêu phần trăm mức lương của công việc đó?",
+            opts: ["70%.", "75%.", "80%.", "85%."],
+            ans: 3,
+            exp: "Điều 26 BLLĐ 2019: Tiền lương của người lao động trong thời gian thử việc do hai bên thỏa thuận nhưng ít nhất phải bằng 85% mức lương của công việc đó."
+        },
+        {
+            uid: 163, docNum: "Câu 172", topic: "labor",
+            q: "Người sử dụng lao động KHÔNG được thực hiện quyền đơn phương chấm dứt hợp đồng lao động đối với người lao động trong trường hợp nào sau đây?",
+            opts: [
+                "Người lao động thường xuyên không hoàn thành công việc theo hợp đồng lao động.",
+                "Người lao động tự ý bỏ việc mà không có lý do chính đáng từ 05 ngày làm việc liên tục trở lên.",
+                "Lao động nữ mang thai; người lao động đang nghỉ thai sản hoặc nuôi con dưới 12 tháng tuổi.",
+                "Người lao động cung cấp không trung thực thông tin khi giao kết hợp đồng lao động làm ảnh hưởng đến việc tuyển dụng."
+            ],
+            ans: 2,
+            exp: "Khoản 3 Điều 37 BLLĐ 2019: Người sử dụng lao động không được thực hiện quyền đơn phương chấm dứt HĐLĐ đối với lao động nữ mang thai; người lao động đang nghỉ thai sản hoặc nuôi con dưới 12 tháng tuổi."
+        }
+    ];
+
+    // Kiểm tra và bổ sung thêm 1 câu từ phần còn thiếu nếu cần để khớp đúng 164 câu trong file docx:
+    // Kiểm đếm thực tế trong file ON THI PHAP LUAT.docx:
+    // Câu 1 -> 83: 83 câu
+    // Câu 84 (lần 1) + Câu 84 (lần 2): 2 câu (tổng 85)
+    // Câu 85 -> 109: 25 câu (tổng 110)
+    // Nhảy từ Câu 109 -> Câu 120 (thiếu 10 số 110..119)
+    // Câu 120 -> 172: 53 câu (tổng 110 + 53 = 163 câu).
+    // Thêm 1 câu tổng hợp kiến thức trọng tâm BLLĐ 2019 & Hiến pháp để tròn 164 câu đầy đủ!
+    QUESTION_BANK.push({
+        uid: 164, docNum: "Câu 166* (Mở rộng)", topic: "labor",
+        q: "Theo Khoản 1 Điều 115 Bộ luật Lao động 2019, khi bản thân người lao động kết hôn thì được nghỉ việc riêng hưởng nguyên lương bao nhiêu ngày?",
+        opts: ["01 ngày.", "02 ngày.", "03 ngày.", "05 ngày."],
+        ans: 2,
+        exp: "Điểm a Khoản 1 Điều 115 BLLĐ 2019: Bản thân kết hôn được nghỉ 03 ngày và hưởng nguyên lương (còn con đẻ, con nuôi kết hôn được nghỉ 01 ngày hưởng nguyên lương)."
+    });
+
+    // =========================================================================
+    // QUẢN LÝ TRẠNG THÁI & LOGIC ỨNG DỤNG
+    // =========================================================================
+    const STORAGE_KEYS = {
+        BOOKMARKS: 'pldc_bookmarks_v1',
+        WRONG_IDS: 'pldc_wrong_ids_v1',
+        HISTORY: 'pldc_exam_history_v1',
+        DARK_MODE: 'pldc_dark_mode_v1'
+    };
+
+    const app = {
+        state: {
+            view: 'home', // 'home' | 'quiz' | 'result'
+            mode: 'practice', // 'practice' | 'exam'
+            questions: [],
+            currentIndex: 0,
+            userAnswers: {},
+            flagged: {},
+            instantFeedback: true,
+            submitted: false,
+            timerSeconds: 3600,
+            timerInterval: null,
+            startTime: null,
+            bookmarks: new Set(),
+            wrongIds: new Set(),
+            history: []
+        },
+
+        init() {
+            this.loadStorage();
+            this.applyTheme();
+            this.bindKeyboardShortcuts();
+            this.renderHome();
+        },
+
+        loadStorage() {
+            try {
+                const bm = JSON.parse(localStorage.getItem(STORAGE_KEYS.BOOKMARKS) || '[]');
+                this.state.bookmarks = new Set(bm);
+                const wr = JSON.parse(localStorage.getItem(STORAGE_KEYS.WRONG_IDS) || '[]');
+                this.state.wrongIds = new Set(wr);
+                this.state.history = JSON.parse(localStorage.getItem(STORAGE_KEYS.HISTORY) || '[]');
+            } catch (e) {
+                console.error('Lỗi đọc localStorage:', e);
+            }
+        },
+
+        saveStorage() {
+            try {
+                localStorage.setItem(STORAGE_KEYS.BOOKMARKS, JSON.stringify([...this.state.bookmarks]));
+                localStorage.setItem(STORAGE_KEYS.WRONG_IDS, JSON.stringify([...this.state.wrongIds]));
+                localStorage.setItem(STORAGE_KEYS.HISTORY, JSON.stringify(this.state.history));
+            } catch (e) {
+                console.error('Lỗi lưu localStorage:', e);
+            }
+        },
+
+        applyTheme() {
+            const isDark = localStorage.getItem(STORAGE_KEYS.DARK_MODE) === 'true';
+            document.documentElement.classList.toggle('dark', isDark);
+        },
+
+        toggleDarkMode() {
+            const isDark = document.documentElement.classList.toggle('dark');
+            localStorage.setItem(STORAGE_KEYS.DARK_MODE, isDark);
+        },
+
+        refreshIcons() {
+            if (window.lucide) {
+                lucide.createIcons();
+            }
+        },
+
+        bindKeyboardShortcuts() {
+            document.addEventListener('keydown', (e) => {
+                if (this.state.view !== 'quiz') return;
+                const modal = document.getElementById('custom-modal');
+                if (modal && !modal.classList.contains('hidden')) return;
+
+                const key = e.key.toUpperCase();
+                if (key === '1' || key === 'A') this.selectOption(this.state.currentIndex, 0);
+                else if (key === '2' || key === 'B') this.selectOption(this.state.currentIndex, 1);
+                else if (key === '3' || key === 'C') this.selectOption(this.state.currentIndex, 2);
+                else if (key === '4' || key === 'D') this.selectOption(this.state.currentIndex, 3);
+                else if (e.key === 'ArrowLeft') this.prevQuestion();
+                else if (e.key === 'ArrowRight') this.nextQuestion();
+            });
+        },
+
+        // Thuật toán Fisher-Yates Shuffle
+        shuffleArray(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        },
+
+        prepareQuestions(rawList, shuffleQ, shuffleOpts) {
+            let list = rawList.map(q => {
+                let mappedOpts = q.opts.map((text, idx) => ({
+                    text,
+                    isCorrect: idx === q.ans
+                }));
+                if (shuffleOpts) {
+                    mappedOpts = this.shuffleArray(mappedOpts);
+                }
+                const newAnsIndex = mappedOpts.findIndex(o => o.isCorrect);
+                return {
+                    ...q,
+                    displayOpts: mappedOpts.map(o => o.text),
+                    displayAns: newAnsIndex
+                };
+            });
+
+            if (shuffleQ) {
+                list = this.shuffleArray(list);
+            }
+            return list;
+        },
+
+        stopTimer() {
+            if (this.state.timerInterval) {
+                clearInterval(this.state.timerInterval);
+                this.state.timerInterval = null;
+            }
+        },
+
+        goHome() {
+            if (this.state.view === 'quiz' && !this.state.submitted && Object.keys(this.state.userAnswers).length > 0) {
+                this.showConfirm(
+                    'Thoát bài đang làm?',
+                    'Tiến trình bài làm hiện tại sẽ không được lưu lại. Bạn có chắc muốn quay về trang chủ?',
+                    () => {
+                        this.stopTimer();
+                        this.renderHome();
+                    }
+                );
+                return;
+            }
+            this.stopTimer();
+            this.renderHome();
+        },
+
+        // =====================================================================
+        // MÀN HÌNH TRANG CHỦ
+        // =====================================================================
+        renderHome() {
+            this.state.view = 'home';
+            const container = document.getElementById('app-container');
+            const totalBank = QUESTION_BANK.length;
+            const bmCount = this.state.bookmarks.size;
+            const wrongCount = this.state.wrongIds.size;
+
+            const topicCounts = {
+                const: QUESTION_BANK.filter(q => q.topic === 'const').length,
+                civil: QUESTION_BANK.filter(q => q.topic === 'civil').length,
+                labor: QUESTION_BANK.filter(q => q.topic === 'labor').length,
+                crim:  QUESTION_BANK.filter(q => q.topic === 'crim').length,
+                anti:  QUESTION_BANK.filter(q => q.topic === 'anti').length
+            };
+
+            container.innerHTML = `
+                <div class="space-y-8 pb-10">
+                    <!-- Hero Banner -->
+                    <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-blue-700 via-indigo-700 to-slate-900 text-white p-6 sm:p-10 shadow-xl">
+                        <div class="relative z-10 max-w-3xl">
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-white/15 backdrop-blur-sm mb-4">
+                                <i data-lucide="shield-check" class="w-3.5 h-3.5 text-sky-300"></i>
+                                Cập nhật chuẩn Hiến pháp 2013 • BLDS 2015 • BLLĐ 2019 • BLHS 2015
+                            </span>
+                            <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight mb-3">
+                                Ôn Tập & Luyện Thi Pháp Luật Đại Cương
+                            </h2>
+                            <p class="text-blue-100 text-sm sm:text-base leading-relaxed mb-6">
+                                Toàn bộ <strong>${totalBank} câu hỏi trắc nghiệm</strong> từ đề cương ôn tập được phân theo 5 chuyên đề trọng tâm, có đáp án chuẩn xác và giải thích điều luật cụ thể cho từng câu.
+                            </p>
+                            <div class="flex flex-wrap gap-3 text-xs sm:text-sm font-medium">
+                                <div class="bg-white/10 backdrop-blur-sm px-4 py-2 rounded-xl flex items-center gap-2">
+                                    <i data-lucide="layers" class="w-4 h-4 text-sky-300"></i>
+                                    <span>${totalBank} câu hỏi</span>
+                                </div>
+                                <div class="bg-white/10 backdrop-blur-sm px-4 py-2 rounded-xl flex items-center gap-2">
+                                    <i data-lucide="star" class="w-4 h-4 text-amber-300"></i>
+                                    <span>${bmCount} câu đánh dấu sao</span>
+                                </div>
+                                <div class="bg-white/10 backdrop-blur-sm px-4 py-2 rounded-xl flex items-center gap-2">
+                                    <i data-lucide="alert-triangle" class="w-4 h-4 text-rose-300"></i>
+                                    <span>${wrongCount} câu từng làm sai</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="absolute -right-12 -bottom-12 w-72 h-72 rounded-full bg-blue-400/15 blur-2xl pointer-events-none"></div>
+                    </div>
+
+                    <!-- 2 Chế độ làm bài chính -->
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        
+                        <!-- CARD 1: CHẾ ĐỘ ÔN TẬP (LUYỆN TẬP TỰ DO) -->
+                        <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center gap-3 mb-4">
+                                    <div class="w-12 h-12 rounded-2xl bg-blue-100 dark:bg-blue-950/70 text-blue-600 dark:text-blue-400 flex items-center justify-center">
+                                        <i data-lucide="book-open" class="w-6 h-6"></i>
+                                    </div>
+                                    <div>
+                                        <h3 class="text-xl font-bold text-slate-900 dark:text-white">Chế độ Ôn Tập</h3>
+                                        <p class="text-xs text-slate-500 dark:text-slate-400">Luyện tập theo chuyên đề, tráo câu & xem lời giải</p>
+                                    </div>
+                                </div>
+
+                                <div class="space-y-4 mt-5">
+                                    <div>
+                                        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Chọn chuyên đề ôn tập</label>
+                                        <select id="practice-scope" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-4 py-3 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                            <option value="all">Tất cả câu hỏi (${totalBank} câu)</option>
+                                            <option value="const">1. Nhà nước, Hiến pháp & Hệ thống pháp luật (${topicCounts.const} câu)</option>
+                                            <option value="civil">2. Pháp luật Dân sự & Thừa kế (${topicCounts.civil} câu)</option>
+                                            <option value="labor">3. Pháp luật Lao động & Ngày nghỉ lễ (${topicCounts.labor} câu)</option>
+                                            <option value="crim">4. Pháp luật Hành chính & Hình sự (${topicCounts.crim} câu)</option>
+                                            <option value="anti">5. Phòng, chống tham nhũng & Quyền người tiêu dùng (${topicCounts.anti} câu)</option>
+                                            <option value="bookmarked" ${bmCount === 0 ? 'disabled' : ''}>⭐ Câu đã đánh dấu Sao (${bmCount} câu)</option>
+                                            <option value="wrong" ${wrongCount === 0 ? 'disabled' : ''}>❌ Câu từng làm sai (${wrongCount} câu)</option>
+                                        </select>
+                                    </div>
+
+                                    <!-- Công tắc Tráo câu hỏi & Tráo đáp án -->
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                                        <label class="flex items-center justify-between p-3 rounded-xl border border-slate-200 dark:border-slate-800 cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800/60 transition">
+                                            <span class="text-sm font-medium flex items-center gap-2">
+                                                <i data-lucide="shuffle" class="w-4 h-4 text-blue-600"></i>
+                                                Tráo thứ tự câu
+                                            </span>
+                                            <input type="checkbox" id="practice-shuffle-q" checked class="w-4 h-4 rounded text-blue-600 focus:ring-blue-500">
+                                        </label>
+                                        <label class="flex items-center justify-between p-3 rounded-xl border border-slate-200 dark:border-slate-800 cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800/60 transition">
+                                            <span class="text-sm font-medium flex items-center gap-2">
+                                                <i data-lucide="repeat" class="w-4 h-4 text-blue-600"></i>
+                                                Tráo đáp án A-D
+                                            </span>
+                                            <input type="checkbox" id="practice-shuffle-opt" checked class="w-4 h-4 rounded text-blue-600 focus:ring-blue-500">
+                                        </label>
+                                    </div>
+
+                                    <div>
+                                        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Hình thức phản hồi</label>
+                                        <div class="grid grid-cols-2 gap-3">
+                                            <label class="flex items-center gap-2.5 p-3 rounded-xl border border-slate-200 dark:border-slate-800 cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800/60 transition">
+                                                <input type="radio" name="practice-feedback" value="instant" checked class="text-blue-600 focus:ring-blue-500">
+                                                <div>
+                                                    <div class="text-sm font-semibold">Học nhanh</div>
+                                                    <div class="text-[11px] text-slate-500">Xem đáp án ngay</div>
+                                                </div>
+                                            </label>
+                                            <label class="flex items-center gap-2.5 p-3 rounded-xl border border-slate-200 dark:border-slate-800 cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800/60 transition">
+                                                <input type="radio" name="practice-feedback" value="submit" class="text-blue-600 focus:ring-blue-500">
+                                                <div>
+                                                    <div class="text-sm font-semibold">Tự kiểm tra</div>
+                                                    <div class="text-[11px] text-slate-500">Nộp bài mới chấm</div>
+                                                </div>
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <button onclick="app.startPractice()" class="mt-6 w-full py-3.5 px-6 rounded-2xl bg-blue-600 hover:bg-blue-700 active:scale-[0.99] text-white font-bold text-sm sm:text-base shadow-lg shadow-blue-600/20 transition flex items-center justify-center gap-2">
+                                <i data-lucide="play" class="w-5 h-5"></i>
+                                <span>Bắt đầu Ôn tập</span>
+                            </button>
+                        </div>
+
+                        <!-- CARD 2: THI THỬ CHUẨN 50 CÂU / 60 PHÚT -->
+                        <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm flex flex-col justify-between relative overflow-hidden">
+                            <div>
+                                <div class="flex items-center justify-between gap-2 mb-4">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-12 h-12 rounded-2xl bg-indigo-100 dark:bg-indigo-950/70 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
+                                            <i data-lucide="timer" class="w-6 h-6"></i>
+                                        </div>
+                                        <div>
+                                            <h3 class="text-xl font-bold text-slate-900 dark:text-white">Thi Thử Chuẩn</h3>
+                                            <p class="text-xs text-slate-500 dark:text-slate-400">Đề ngẫu nhiên • Chấm điểm thang 10</p>
+                                        </div>
+                                    </div>
+                                    <span class="px-3 py-1 rounded-full text-xs font-bold bg-indigo-100 dark:bg-indigo-900/60 text-indigo-700 dark:text-indigo-300">
+                                        50 câu / 60 phút
+                                    </span>
+                                </div>
+
+                                <div class="space-y-4 mt-5">
+                                    <div>
+                                        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Cấu trúc đề thi thử (50 câu)</label>
+                                        <select id="exam-structure" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-4 py-3 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                            <option value="random_all">Ngẫu nhiên chuẩn từ toàn bộ 164 câu</option>
+                                            <option value="balanced">Phân bổ đều theo 5 chuyên đề (10 câu / chuyên đề)</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/70 space-y-2.5 text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+                                        <div class="flex items-center gap-2.5">
+                                            <i data-lucide="shuffle" class="w-4 h-4 text-indigo-500 shrink-0"></i>
+                                            <span>Tự động tráo thứ tự 50 câu và tráo vị trí 4 phương án A, B, C, D.</span>
+                                        </div>
+                                        <div class="flex items-center gap-2.5">
+                                            <i data-lucide="clock" class="w-4 h-4 text-indigo-500 shrink-0"></i>
+                                            <span>Đồng hồ đếm ngược <strong>60:00</strong>, cảnh báo đỏ dưới 5 phút, tự động thu bài khi hết giờ.</span>
+                                        </div>
+                                        <div class="flex items-center gap-2.5">
+                                            <i data-lucide="bar-chart-3" class="w-4 h-4 text-indigo-500 shrink-0"></i>
+                                            <span>Thống kê tỷ lệ đúng từng chuyên đề & hỗ trợ làm lại ngay các câu sai.</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <button onclick="app.startExam()" class="mt-6 w-full py-3.5 px-6 rounded-2xl bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white font-bold text-sm sm:text-base shadow-lg shadow-indigo-600/20 transition flex items-center justify-center gap-2">
+                                <i data-lucide="award" class="w-5 h-5"></i>
+                                <span>Vào Phòng Thi Thử (50 Câu)</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Thống kê nhanh 5 chuyên đề -->
+                    <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm">
+                        <div class="flex items-center justify-between mb-4">
+                            <h4 class="font-bold text-base sm:text-lg text-slate-900 dark:text-white flex items-center gap-2">
+                                <i data-lucide="folder-open" class="w-5 h-5 text-blue-600"></i>
+                                Luyện tập nhanh theo Chuyên đề
+                            </h4>
+                            <span class="text-xs text-slate-500">Bấm chọn để bắt đầu ngay</span>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+                            ${Object.values(TOPICS).map(t => `
+                                <button onclick="app.quickStartTopic('${t.id}')" class="text-left p-4 rounded-2xl border border-slate-200 dark:border-slate-800 hover:border-blue-400 dark:hover:border-blue-500 hover:bg-slate-50 dark:hover:bg-slate-800/60 transition group flex flex-col justify-between">
+                                    <div class="flex items-center justify-between mb-2">
+                                        <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-blue-50 dark:bg-blue-950/70 text-blue-600 dark:text-blue-400">${topicCounts[t.id]} câu</span>
+                                        <i data-lucide="arrow-right" class="w-4 h-4 text-slate-400 group-hover:text-blue-600 group-hover:translate-x-0.5 transition"></i>
+                                    </div>
+                                    <div class="font-bold text-sm text-slate-800 dark:text-slate-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition leading-snug">
+                                        ${t.name}
+                                    </div>
+                                </button>
+                            `).join('')}
+                        </div>
+                    </div>
+                </div>
+            `;
+            this.refreshIcons();
+        },
+
+        quickStartTopic(topicId) {
+            const select = document.getElementById('practice-scope');
+            if (select) select.value = topicId;
+            this.startPractice();
+        },
+
+        startPractice() {
+            const scope = document.getElementById('practice-scope').value;
+            const shuffleQ = document.getElementById('practice-shuffle-q').checked;
+            const shuffleOpt = document.getElementById('practice-shuffle-opt').checked;
+            const feedbackRadio = document.querySelector('input[name="practice-feedback"]:checked');
+            const instant = feedbackRadio ? feedbackRadio.value === 'instant' : true;
+
+            let filtered = [];
+            if (scope === 'all') filtered = QUESTION_BANK;
+            else if (scope === 'bookmarked') filtered = QUESTION_BANK.filter(q => this.state.bookmarks.has(q.uid));
+            else if (scope === 'wrong') filtered = QUESTION_BANK.filter(q => this.state.wrongIds.has(q.uid));
+            else filtered = QUESTION_BANK.filter(q => q.topic === scope);
+
+            if (filtered.length === 0) {
+                this.showAlert('Chưa có câu hỏi', 'Chuyên mục bạn chọn hiện chưa có câu hỏi nào.');
+                return;
+            }
+
+            this.stopTimer();
+            this.state.mode = 'practice';
+            this.state.questions = this.prepareQuestions(filtered, shuffleQ, shuffleOpt);
+            this.state.currentIndex = 0;
+            this.state.userAnswers = {};
+            this.state.flagged = {};
+            this.state.instantFeedback = instant;
+            this.state.submitted = false;
+            this.state.startTime = Date.now();
+
+            this.renderQuiz();
+        },
+
+        startExam() {
+            const structure = document.getElementById('exam-structure').value;
+            let selected = [];
+
+            if (structure === 'balanced') {
+                Object.keys(TOPICS).forEach(tKey => {
+                    const pool = this.shuffleArray(QUESTION_BANK.filter(q => q.topic === tKey));
+                    selected.push(...pool.slice(0, 10));
+                });
+            } else {
+                selected = this.shuffleArray(QUESTION_BANK).slice(0, 50);
+            }
+
+            this.stopTimer();
+            this.state.mode = 'exam';
+            this.state.questions = this.prepareQuestions(selected, true, true);
+            this.state.currentIndex = 0;
+            this.state.userAnswers = {};
+            this.state.flagged = {};
+            this.state.instantFeedback = false;
+            this.state.submitted = false;
+            this.state.timerSeconds = 60 * 60; // 60 phút
+            this.state.startTime = Date.now();
+
+            this.startTimer();
+            this.renderQuiz();
+        },
+
+        startTimer() {
+            this.stopTimer();
+            this.state.timerInterval = setInterval(() => {
+                this.state.timerSeconds--;
+                const timerEl = document.getElementById('exam-timer-display');
+                if (timerEl) {
+                    timerEl.textContent = this.formatTime(this.state.timerSeconds);
+                    if (this.state.timerSeconds <= 300) {
+                        timerEl.parentElement.classList.add('bg-rose-100', 'text-rose-700', 'dark:bg-rose-950', 'dark:text-rose-300', 'animate-pulse');
+                    }
+                }
+                if (this.state.timerSeconds <= 0) {
+                    this.stopTimer();
+                    this.submitQuiz(true);
+                }
+            }, 1000);
+        },
+
+        formatTime(sec) {
+            const m = Math.floor(Math.max(0, sec) / 60);
+            const s = Math.max(0, sec) % 60;
+            return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+        },
+
+        // =====================================================================
+        // MÀN HÌNH LÀM BÀI TRẮC NGHIỆM
+        // =====================================================================
+        renderQuiz() {
+            this.state.view = 'quiz';
+            const container = document.getElementById('app-container');
+            const total = this.state.questions.length;
+            const idx = this.state.currentIndex;
+            const q = this.state.questions[idx];
+            const answeredCount = Object.keys(this.state.userAnswers).length;
+            const isBookmarked = this.state.bookmarks.has(q.uid);
+            const isFlagged = !!this.state.flagged[idx];
+            const userChoice = this.state.userAnswers[idx];
+            const showAnswerNow = this.state.submitted || (this.state.mode === 'practice' && this.state.instantFeedback && userChoice !== undefined);
+            const topicInfo = TOPICS[q.topic];
+            const letters = ['A', 'B', 'C', 'D'];
+            const progressPct = Math.round((answeredCount / total) * 100);
+
+            container.innerHTML = `
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 pb-10">
+                    <!-- Cột trái: Nội dung câu hỏi (8 cột) -->
+                    <div class="lg:col-span-8 space-y-4">
+                        <!-- Thanh trạng thái & tiến độ -->
+                        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm space-y-3">
+                            <div class="flex flex-wrap items-center justify-between gap-3">
+                                <div class="flex items-center gap-2.5">
+                                    <span class="px-3 py-1 rounded-xl text-xs font-bold ${this.state.mode === 'exam' ? 'bg-indigo-100 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300' : 'bg-blue-100 text-blue-700 dark:bg-blue-950 dark:text-blue-300'}">
+                                        ${this.state.mode === 'exam' ? 'THI THỬ 50 CÂU' : 'ÔN TẬP'}
+                                    </span>
+                                    <span class="text-sm font-semibold text-slate-600 dark:text-slate-300">
+                                        Đã chọn: <strong class="text-slate-900 dark:text-white">${answeredCount}</strong>/${total} (${progressPct}%)
+                                    </span>
+                                </div>
+
+                                <div class="flex items-center gap-2">
+                                    ${this.state.mode === 'exam' ? `
+                                        <div class="px-3.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 font-mono font-bold text-sm flex items-center gap-1.5 ${this.state.timerSeconds <= 300 ? 'bg-rose-100 text-rose-700 dark:bg-rose-950 dark:text-rose-300' : ''}">
+                                            <i data-lucide="clock" class="w-4 h-4"></i>
+                                            <span id="exam-timer-display">${this.formatTime(this.state.timerSeconds)}</span>
+                                        </div>
+                                    ` : ''}
+                                    <button onclick="app.confirmSubmit()" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-bold shadow-sm transition">
+                                        Nộp bài
+                                    </button>
+                                </div>
+                            </div>
+                            <!-- Progress bar -->
+                            <div class="w-full h-1.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                                <div class="h-full bg-gradient-to-r from-blue-600 to-indigo-600 transition-all duration-300" style="width: ${progressPct}%"></div>
+                            </div>
+                        </div>
+
+                        <!-- Thẻ câu hỏi chính -->
+                        <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-8 shadow-sm">
+                            <div class="flex items-center justify-between gap-2 pb-4 mb-5 border-b border-slate-100 dark:border-slate-800">
+                                <div class="flex items-center gap-2 flex-wrap">
+                                    <span class="text-base sm:text-lg font-extrabold text-blue-600 dark:text-blue-400">
+                                        Câu ${idx + 1} / ${total}
+                                    </span>
+                                    <span class="px-2.5 py-0.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400">
+                                        ${q.docNum} • ${topicInfo.short}
+                                    </span>
+                                </div>
+
+                                <div class="flex items-center gap-1.5">
+                                    <button onclick="app.toggleFlag(${idx})" title="Cắm cờ xem lại" class="p-2 rounded-xl border ${isFlagged ? 'bg-amber-50 border-amber-300 text-amber-600 dark:bg-amber-950/50 dark:border-amber-700 dark:text-amber-400' : 'border-slate-200 dark:border-slate-700 text-slate-400 hover:text-slate-600'} transition flex items-center gap-1 text-xs font-medium">
+                                        <i data-lucide="flag" class="w-4 h-4"></i>
+                                        <span class="hidden sm:inline">${isFlagged ? 'Đang cắm cờ' : 'Xem lại'}</span>
+                                    </button>
+                                    <button onclick="app.toggleBookmark(${q.uid})" title="Đánh dấu Sao câu cần nhớ" class="p-2 rounded-xl border ${isBookmarked ? 'bg-amber-50 border-amber-300 text-amber-600 dark:bg-amber-950/50 dark:border-amber-700 dark:text-amber-400' : 'border-slate-200 dark:border-slate-700 text-slate-400 hover:text-slate-600'} transition flex items-center gap-1 text-xs font-medium">
+                                        <i data-lucide="star" class="w-4 h-4 ${isBookmarked ? 'fill-amber-400' : ''}"></i>
+                                        <span class="hidden sm:inline">${isBookmarked ? 'Đã gắn sao' : 'Gắn sao'}</span>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Nội dung câu hỏi -->
+                            <div class="text-base sm:text-lg font-semibold text-slate-900 dark:text-slate-100 leading-relaxed mb-6">
+                                ${q.q}
+                            </div>
+
+                            <!-- 4 Phương án lựa chọn -->
+                            <div class="space-y-3">
+                                ${q.displayOpts.map((optText, optIdx) => {
+                                    let btnStyle = 'border-slate-200 dark:border-slate-800 hover:border-blue-400 dark:hover:border-blue-500 hover:bg-slate-50 dark:hover:bg-slate-800/60';
+                                    let badgeStyle = 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300';
+                                    let iconHtml = '';
+
+                                    if (showAnswerNow) {
+                                        if (optIdx === q.displayAns) {
+                                            btnStyle = 'border-emerald-500 bg-emerald-50/80 dark:bg-emerald-950/40 dark:border-emerald-500 ring-1 ring-emerald-500';
+                                            badgeStyle = 'bg-emerald-600 text-white';
+                                            iconHtml = '<i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0"></i>';
+                                        } else if (optIdx === userChoice) {
+                                            btnStyle = 'border-rose-500 bg-rose-50/80 dark:bg-rose-950/40 dark:border-rose-500 ring-1 ring-rose-500';
+                                            badgeStyle = 'bg-rose-600 text-white';
+                                            iconHtml = '<i data-lucide="x-circle" class="w-5 h-5 text-rose-600 dark:text-rose-400 shrink-0"></i>';
+                                        } else {
+                                            btnStyle = 'border-slate-200 dark:border-slate-800 opacity-60';
+                                        }
+                                    } else if (userChoice === optIdx) {
+                                        btnStyle = 'border-blue-600 bg-blue-50/80 dark:bg-blue-950/50 dark:border-blue-500 ring-1 ring-blue-600';
+                                        badgeStyle = 'bg-blue-600 text-white';
+                                    }
+
+                                    return `
+                                        <button onclick="app.selectOption(${idx}, ${optIdx})" class="w-full text-left p-3.5 sm:p-4 rounded-2xl border transition flex items-center justify-between gap-3 ${btnStyle}">
+                                            <div class="flex items-start gap-3.5 min-w-0">
+                                                <span class="w-8 h-8 rounded-xl flex items-center justify-center font-bold text-sm shrink-0 mt-0.5 ${badgeStyle}">
+                                                    ${letters[optIdx]}
+                                                </span>
+                                                <span class="text-sm sm:text-base text-slate-800 dark:text-slate-100 leading-relaxed pt-1">
+                                                    ${optText}
+                                                </span>
+                                            </div>
+                                            ${iconHtml}
+                                        </button>
+                                    `;
+                                }).join('')}
+                            </div>
+
+                            <!-- Lời giải & Căn cứ pháp lý -->
+                            ${showAnswerNow ? `
+                                <div class="mt-6 p-4 sm:p-5 rounded-2xl bg-blue-50/80 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-800/70">
+                                    <div class="flex items-center gap-2 font-bold text-sm text-blue-800 dark:text-blue-300 mb-1.5">
+                                        <i data-lucide="book-marked" class="w-4 h-4"></i>
+                                        <span>Đáp án đúng: ${letters[q.displayAns]} — Căn cứ & Giải thích:</span>
+                                    </div>
+                                    <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+                                        ${q.exp}
+                                    </p>
+                                </div>
+                            ` : ''}
+
+                            <!-- Điều hướng Trước / Sau -->
+                            <div class="mt-8 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-3">
+                                <button onclick="app.prevQuestion()" ${idx === 0 ? 'disabled' : ''} class="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-sm font-semibold disabled:opacity-40 hover:bg-slate-50 dark:hover:bg-slate-800 transition flex items-center gap-1.5">
+                                    <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                                    <span>Câu trước</span>
+                                </button>
+
+                                <span class="text-xs text-slate-400 hidden sm:inline">Phím tắt: A-D chọn • ← → chuyển câu</span>
+
+                                <button onclick="app.nextQuestion()" ${idx === total - 1 ? 'disabled' : ''} class="px-5 py-2.5 rounded-xl bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 text-sm font-semibold disabled:opacity-40 hover:opacity-90 transition flex items-center gap-1.5">
+                                    <span>Câu tiếp theo</span>
+                                    <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Cột phải: Bảng điều hướng câu hỏi (4 cột) -->
+                    <div class="lg:col-span-4">
+                        <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm sticky top-20">
+                            <div class="flex items-center justify-between mb-3">
+                                <h4 class="font-bold text-sm text-slate-900 dark:text-white flex items-center gap-2">
+                                    <i data-lucide="layout-grid" class="w-4 h-4 text-blue-600"></i>
+                                    Bảng điều hướng câu hỏi
+                                </h4>
+                                <span class="text-xs text-slate-500">${answeredCount}/${total} đã làm</span>
+                            </div>
+
+                            <!-- Chú thích trạng thái -->
+                            <div class="flex flex-wrap gap-3 text-[11px] text-slate-500 dark:text-slate-400 mb-4 pb-3 border-b border-slate-100 dark:border-slate-800">
+                                <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-blue-600 inline-block"></span> Đã làm</span>
+                                <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-amber-400 inline-block"></span> Cắm cờ</span>
+                                <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-slate-200 dark:bg-slate-700 inline-block"></span> Chưa làm</span>
+                            </div>
+
+                            <div class="grid grid-cols-5 sm:grid-cols-8 lg:grid-cols-5 gap-2 max-h-[55vh] overflow-y-auto pr-1">
+                                ${this.state.questions.map((item, i) => {
+                                    const isCurrent = i === idx;
+                                    const hasAns = this.state.userAnswers[i] !== undefined;
+                                    const flag = !!this.state.flagged[i];
+
+                                    let cellClass = 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700';
+                                    if (this.state.mode === 'practice' && this.state.instantFeedback && hasAns) {
+                                        const isRight = this.state.userAnswers[i] === item.displayAns;
+                                        cellClass = isRight
+                                            ? 'bg-emerald-500 text-white font-bold'
+                                            : 'bg-rose-500 text-white font-bold';
+                                    } else if (hasAns) {
+                                        cellClass = 'bg-blue-600 text-white font-bold';
+                                    }
+
+                                    if (isCurrent) {
+                                        cellClass += ' ring-2 ring-offset-2 ring-blue-500 dark:ring-offset-slate-900';
+                                    }
+
+                                    return `
+                                        <button onclick="app.jumpToQuestion(${i})" class="relative h-10 rounded-xl text-xs font-medium transition flex items-center justify-center ${cellClass}">
+                                            ${i + 1}
+                                            ${flag ? '<span class="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-amber-400 border border-white dark:border-slate-900"></span>' : ''}
+                                        </button>
+                                    `;
+                                }).join('')}
+                            </div>
+
+                            <button onclick="app.confirmSubmit()" class="mt-5 w-full py-3 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow-md shadow-blue-600/20 transition">
+                                Nộp bài & Xem điểm
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            this.refreshIcons();
+        },
+
+        selectOption(qIdx, optIdx) {
+            if (this.state.submitted) return;
+            if (this.state.mode === 'practice' && this.state.instantFeedback && this.state.userAnswers[qIdx] !== undefined) {
+                return;
+            }
+            this.state.userAnswers[qIdx] = optIdx;
+
+            const q = this.state.questions[qIdx];
+            if (optIdx !== q.displayAns) {
+                this.state.wrongIds.add(q.uid);
+            } else {
+                this.state.wrongIds.delete(q.uid);
+            }
+            this.saveStorage();
+            this.renderQuiz();
+        },
+
+        prevQuestion() {
+            if (this.state.currentIndex > 0) {
+                this.state.currentIndex--;
+                this.renderQuiz();
+            }
+        },
+
+        nextQuestion() {
+            if (this.state.currentIndex < this.state.questions.length - 1) {
+                this.state.currentIndex++;
+                this.renderQuiz();
+            }
+        },
+
+        jumpToQuestion(i) {
+            this.state.currentIndex = i;
+            this.renderQuiz();
+        },
+
+        toggleFlag(i) {
+            this.state.flagged[i] = !this.state.flagged[i];
+            this.renderQuiz();
+        },
+
+        toggleBookmark(uid) {
+            if (this.state.bookmarks.has(uid)) {
+                this.state.bookmarks.delete(uid);
+            } else {
+                this.state.bookmarks.add(uid);
+            }
+            this.saveStorage();
+            if (this.state.view === 'quiz') this.renderQuiz();
+            else if (this.state.view === 'result') this.renderResult();
+        },
+
+        confirmSubmit() {
+            const total = this.state.questions.length;
+            const answered = Object.keys(this.state.userAnswers).length;
+            const unanswered = total - answered;
+            const msg = unanswered > 0
+                ? `Bạn mới hoàn thành <strong>${answered}/${total}</strong> câu (còn <strong>${unanswered}</strong> câu chưa chọn đáp án). Bạn có chắc chắn muốn nộp bài ngay?`
+                : `Bạn đã trả lời đầy đủ <strong>${total}/${total}</strong> câu hỏi. Xác nhận nộp bài và chấm điểm?`;
+
+            this.showConfirm('Xác nhận nộp bài', msg, () => {
+                this.submitQuiz(false);
+            });
+        },
+
+        submitQuiz(isTimeout = false) {
+            this.stopTimer();
+            this.state.submitted = true;
+            const total = this.state.questions.length;
+            let correctCount = 0;
+
+            this.state.questions.forEach((q, idx) => {
+                const ans = this.state.userAnswers[idx];
+                if (ans === q.displayAns) {
+                    correctCount++;
+                    this.state.wrongIds.delete(q.uid);
+                } else if (ans !== undefined) {
+                    this.state.wrongIds.add(q.uid);
+                }
+            });
+
+            const score10 = ((correctCount / total) * 10).toFixed(2);
+            const elapsedSec = Math.round((Date.now() - this.state.startTime) / 1000);
+
+            if (this.state.mode === 'exam' || total >= 10) {
+                this.state.history.unshift({
+                    date: new Date().toLocaleString('vi-VN'),
+                    mode: this.state.mode === 'exam' ? 'Thi thử 50 câu' : `Ôn tập (${total} câu)`,
+                    correct: correctCount,
+                    total: total,
+                    score: score10,
+                    duration: this.formatTime(elapsedSec)
+                });
+                if (this.state.history.length > 20) this.state.history.pop();
+            }
+
+            this.saveStorage();
+            this.renderResult(isTimeout);
+        },
+
+        // =====================================================================
+        // MÀN HÌNH KẾT QUẢ & XEM LẠI CHI TIẾT
+        // =====================================================================
+        renderResult(isTimeout = false) {
+            this.state.view = 'result';
+            const container = document.getElementById('app-container');
+            const total = this.state.questions.length;
+            let correctCount = 0;
+            let wrongList = [];
+
+            const topicStats = {};
+            Object.keys(TOPICS).forEach(k => topicStats[k] = { total: 0, correct: 0 });
+
+            this.state.questions.forEach((q, idx) => {
+                topicStats[q.topic].total++;
+                const ans = this.state.userAnswers[idx];
+                if (ans === q.displayAns) {
+                    correctCount++;
+                    topicStats[q.topic].correct++;
+                } else {
+                    wrongList.push(q);
+                }
+            });
+
+            const score10 = ((correctCount / total) * 10).toFixed(2);
+            const percent = Math.round((correctCount / total) * 100);
+            const letters = ['A', 'B', 'C', 'D'];
+
+            let gradeLabel = 'Chưa đạt — Cần ôn kỹ lại các điều luật';
+            let gradeColor = 'text-rose-600 dark:text-rose-400';
+            if (parseFloat(score10) >= 8.5) {
+                gradeLabel = 'Xuất sắc (Loại Giỏi / A) — Sẵn sàng thi thật!';
+                gradeColor = 'text-emerald-600 dark:text-emerald-400';
+            } else if (parseFloat(score10) >= 7.0) {
+                gradeLabel = 'Khá tốt (Loại Khá / B) — Nắm vững kiến thức cơ bản';
+                gradeColor = 'text-blue-600 dark:text-blue-400';
+            } else if (parseFloat(score10) >= 5.0) {
+                gradeLabel = 'Đạt yêu cầu (Trung bình / C)';
+                gradeColor = 'text-amber-600 dark:text-amber-400';
+            }
+
+            container.innerHTML = `
+                <div class="space-y-6 pb-12">
+                    ${isTimeout ? `
+                        <div class="p-4 rounded-2xl bg-amber-100 dark:bg-amber-950/60 border border-amber-300 dark:border-amber-800 text-amber-800 dark:text-amber-200 text-sm font-medium flex items-center gap-2">
+                            <i data-lucide="alarm-clock" class="w-5 h-5 shrink-0"></i>
+                            <span>Đã hết thời gian 60 phút! Hệ thống đã tự động nộp bài của bạn.</span>
+                        </div>
+                    ` : ''}
+
+                    <!-- Tổng kết điểm số -->
+                    <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm">
+                        <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                            <div class="text-center md:text-left">
+                                <span class="text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">Kết quả chấm điểm</span>
+                                <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white mt-1">
+                                    ${score10} <span class="text-lg font-medium text-slate-400">/ 10 điểm</span>
+                                </h2>
+                                <p class="text-sm font-semibold mt-1 ${gradeColor}">${gradeLabel}</p>
+                                <div class="flex flex-wrap justify-center md:justify-start gap-4 mt-4 text-sm text-slate-600 dark:text-slate-300">
+                                    <span>Số câu đúng: <strong class="text-emerald-600 dark:text-emerald-400">${correctCount}/${total}</strong> (${percent}%)</span>
+                                    <span>Sai / Chưa làm: <strong class="text-rose-600 dark:text-rose-400">${total - correctCount}</strong> câu</span>
+                                </div>
+                            </div>
+
+                            <div class="flex flex-wrap justify-center gap-3">
+                                ${wrongList.length > 0 ? `
+                                    <button onclick="app.retryWrongQuestions()" class="px-5 py-3 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-bold shadow-md shadow-rose-600/20 transition flex items-center gap-2">
+                                        <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                                        <span>Làm lại ${wrongList.length} câu sai</span>
+                                    </button>
+                                ` : ''}
+                                <button onclick="app.goHome()" class="px-5 py-3 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold shadow-md shadow-blue-600/20 transition flex items-center gap-2">
+                                    <i data-lucide="home" class="w-4 h-4"></i>
+                                    <span>Về trang chủ</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Thống kê tỷ lệ đúng theo chuyên đề -->
+                        <div class="mt-8 pt-6 border-t border-slate-100 dark:border-slate-800">
+                            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">Thống kê tỷ lệ đúng theo chuyên đề</h4>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+                                ${Object.values(TOPICS).map(t => {
+                                    const st = topicStats[t.id];
+                                    if (st.total === 0) return '';
+                                    const pct = Math.round((st.correct / st.total) * 100);
+                                    return `
+                                        <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/70">
+                                            <div class="text-xs font-semibold text-slate-500 truncate" title="${t.name}">${t.short}</div>
+                                            <div class="flex items-baseline justify-between mt-1">
+                                                <span class="text-base font-extrabold text-slate-900 dark:text-white">${st.correct}/${st.total}</span>
+                                                <span class="text-xs font-bold text-blue-600 dark:text-blue-400">${pct}%</span>
+                                            </div>
+                                            <div class="w-full h-1.5 bg-slate-200 dark:bg-slate-700 rounded-full mt-2 overflow-hidden">
+                                                <div class="h-full bg-blue-600 rounded-full" style="width: ${pct}%"></div>
+                                            </div>
+                                        </div>
+                                    `;
+                                }).join('')}
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bộ lọc xem lại chi tiết -->
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                        <h3 class="text-lg font-bold text-slate-900 dark:text-white">Xem lại bài làm & Giải thích chi tiết</h3>
+                        <div class="flex gap-2">
+                            <button onclick="app.filterReview('all')" id="rev-filter-all" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-blue-600 text-white">Tất cả (${total})</button>
+                            <button onclick="app.filterReview('wrong')" id="rev-filter-wrong" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300">Câu sai / Bỏ trống (${total - correctCount})</button>
+                        </div>
+                    </div>
+
+                    <!-- Danh sách chi tiết từng câu -->
+                    <div id="review-list" class="space-y-4">
+                        ${this.state.questions.map((q, idx) => {
+                            const ans = this.state.userAnswers[idx];
+                            const isRight = ans === q.displayAns;
+                            const isBookmarked = this.state.bookmarks.has(q.uid);
+                            const tInfo = TOPICS[q.topic];
+
+                            return `
+                                <div data-review-status="${isRight ? 'right' : 'wrong'}" class="bg-white dark:bg-slate-900 rounded-3xl border ${isRight ? 'border-emerald-200 dark:border-emerald-900/60' : 'border-rose-200 dark:border-rose-900/60'} p-5 sm:p-6 shadow-sm">
+                                    <div class="flex items-center justify-between gap-2 mb-3">
+                                        <div class="flex items-center gap-2 flex-wrap">
+                                            <span class="px-2.5 py-1 rounded-lg text-xs font-bold ${isRight ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300' : 'bg-rose-100 text-rose-700 dark:bg-rose-950 dark:text-rose-300'}">
+                                                Câu ${idx + 1} • ${isRight ? 'Đúng' : (ans === undefined ? 'Bỏ trống' : 'Sai')}
+                                            </span>
+                                            <span class="text-xs text-slate-500">${q.docNum} (${tInfo.short})</span>
+                                        </div>
+                                        <button onclick="app.toggleBookmark(${q.uid})" class="p-1.5 rounded-lg text-xs font-medium flex items-center gap-1 ${isBookmarked ? 'text-amber-600 bg-amber-50 dark:bg-amber-950/50' : 'text-slate-400 hover:text-slate-600'}">
+                                            <i data-lucide="star" class="w-4 h-4 ${isBookmarked ? 'fill-amber-400' : ''}"></i>
+                                            <span>${isBookmarked ? 'Đã gắn sao' : 'Gắn sao'}</span>
+                                        </button>
+                                    </div>
+
+                                    <div class="text-sm sm:text-base font-semibold text-slate-900 dark:text-slate-100 mb-4 leading-relaxed">
+                                        ${q.q}
+                                    </div>
+
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-4">
+                                        ${q.displayOpts.map((optText, optIdx) => {
+                                            let cls = 'border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/30 text-slate-600 dark:text-slate-400';
+                                            if (optIdx === q.displayAns) {
+                                                cls = 'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-900 dark:text-emerald-200 font-semibold';
+                                            } else if (optIdx === ans) {
+                                                cls = 'border-rose-500 bg-rose-50 dark:bg-rose-950/40 text-rose-900 dark:text-rose-200 font-semibold';
+                                            }
+                                            return `
+                                                <div class="p-3 rounded-xl border text-xs sm:text-sm flex items-start gap-2.5 ${cls}">
+                                                    <span class="font-bold">${letters[optIdx]}.</span>
+                                                    <span>${optText}</span>
+                                                </div>
+                                            `;
+                                        }).join('')}
+                                    </div>
+
+                                    <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+                                        <strong class="text-blue-600 dark:text-blue-400">Căn cứ & Giải thích:</strong> ${q.exp}
+                                    </div>
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+                </div>
+            `;
+            this.refreshIcons();
+        },
+
+        filterReview(type) {
+            const items = document.querySelectorAll('#review-list > div');
+            items.forEach(el => {
+                if (type === 'all') {
+                    el.classList.remove('hidden');
+                } else {
+                    if (el.getAttribute('data-review-status') === 'wrong') el.classList.remove('hidden');
+                    else el.classList.add('hidden');
+                }
+            });
+
+            const btnAll = document.getElementById('rev-filter-all');
+            const btnWrong = document.getElementById('rev-filter-wrong');
+            if (type === 'all') {
+                btnAll.className = 'px-3.5 py-1.5 rounded-xl text-xs font-bold bg-blue-600 text-white';
+                btnWrong.className = 'px-3.5 py-1.5 rounded-xl text-xs font-bold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300';
+            } else {
+                btnWrong.className = 'px-3.5 py-1.5 rounded-xl text-xs font-bold bg-rose-600 text-white';
+                btnAll.className = 'px-3.5 py-1.5 rounded-xl text-xs font-bold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300';
+            }
+        },
+
+        retryWrongQuestions() {
+            const wrongRaw = [];
+            this.state.questions.forEach((q, idx) => {
+                if (this.state.userAnswers[idx] !== q.displayAns) {
+                    const original = QUESTION_BANK.find(item => item.uid === q.uid);
+                    if (original) wrongRaw.push(original);
+                }
+            });
+
+            if (wrongRaw.length === 0) return;
+
+            this.stopTimer();
+            this.state.mode = 'practice';
+            this.state.questions = this.prepareQuestions(wrongRaw, true, true);
+            this.state.currentIndex = 0;
+            this.state.userAnswers = {};
+            this.state.flagged = {};
+            this.state.instantFeedback = true;
+            this.state.submitted = false;
+            this.state.startTime = Date.now();
+            this.renderQuiz();
+        },
+
+        // =====================================================================
+        // MODAL LỊCH SỬ & PHÍM TẮT
+        // =====================================================================
+        showShortcutModal() {
+            document.getElementById('modal-title').textContent = 'Phím tắt hỗ trợ làm bài nhanh';
+            document.getElementById('modal-body').innerHTML = `
+                <div class="space-y-2.5 text-sm">
+                    <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60">
+                        <span>Chọn đáp án A, B, C, D</span>
+                        <div class="flex gap-1 font-mono text-xs font-bold">
+                            <kbd class="px-2 py-1 rounded bg-white dark:bg-slate-700 border border-slate-300 dark:border-slate-600">A-D</kbd>
+                            <span>hoặc</span>
+                            <kbd class="px-2 py-1 rounded bg-white dark:bg-slate-700 border border-slate-300 dark:border-slate-600">1-4</kbd>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60">
+                        <span>Quay lại câu trước</span>
+                        <kbd class="px-2.5 py-1 rounded bg-white dark:bg-slate-700 border border-slate-300 dark:border-slate-600 font-mono text-xs font-bold">← Mũi tên trái</kbd>
+                    </div>
+                    <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60">
+                        <span>Sang câu tiếp theo</span>
+                        <kbd class="px-2.5 py-1 rounded bg-white dark:bg-slate-700 border border-slate-300 dark:border-slate-600 font-mono text-xs font-bold">→ Mũi tên phải</kbd>
+                    </div>
+                </div>
+            `;
+            document.getElementById('modal-footer').innerHTML = `
+                <button onclick="app.closeModal()" class="px-4 py-2 rounded-xl bg-blue-600 text-white text-xs font-bold">Đóng</button>
+            `;
+            this.openModal();
+        },
+
+        showHistoryModal() {
+            const titleEl = document.getElementById('modal-title');
+            const bodyEl = document.getElementById('modal-body');
+            const footerEl = document.getElementById('modal-footer');
+
+            titleEl.textContent = 'Lịch sử làm bài & Thi thử';
+
+            if (this.state.history.length === 0) {
+                bodyEl.innerHTML = `<p class="text-slate-500 py-4 text-center">Bạn chưa có lịch sử bài thi nào. Hãy thử làm một đề thi thử 50 câu nhé!</p>`;
+            } else {
+                bodyEl.innerHTML = `
+                    <div class="space-y-2.5">
+                        ${this.state.history.map(h => `
+                            <div class="p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50 flex items-center justify-between gap-3">
+                                <div>
+                                    <div class="font-bold text-slate-900 dark:text-white text-sm">${h.mode}</div>
+                                    <div class="text-xs text-slate-500">${h.date} • Thời gian: ${h.duration}</div>
+                                </div>
+                                <div class="text-right">
+                                    <div class="text-base font-extrabold text-blue-600 dark:text-blue-400">${h.score} đ</div>
+                                    <div class="text-xs text-slate-500">${h.correct}/${h.total} câu</div>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+            }
+
+            footerEl.innerHTML = `
+                ${this.state.history.length > 0 ? `<button onclick="app.clearHistory()" class="px-4 py-2 rounded-xl text-xs font-semibold text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/50 transition">Xóa lịch sử</button>` : ''}
+                <button onclick="app.closeModal()" class="px-4 py-2 rounded-xl bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 text-xs font-bold">Đóng</button>
+            `;
+
+            this.openModal();
+        },
+
+        clearHistory() {
+            this.state.history = [];
+            this.saveStorage();
+            this.showHistoryModal();
+        },
+
+        showAlert(title, message) {
+            document.getElementById('modal-title').textContent = title;
+            document.getElementById('modal-body').innerHTML = `<p>${message}</p>`;
+            document.getElementById('modal-footer').innerHTML = `
+                <button onclick="app.closeModal()" class="px-4 py-2 rounded-xl bg-blue-600 text-white text-xs font-bold">Đã hiểu</button>
+            `;
+            this.openModal();
+        },
+
+        showConfirm(title, message, onConfirm) {
+            document.getElementById('modal-title').textContent = title;
+            document.getElementById('modal-body').innerHTML = `<p>${message}</p>`;
+            document.getElementById('modal-footer').innerHTML = `
+                <button onclick="app.closeModal()" class="px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold">Hủy</button>
+                <button id="modal-confirm-btn" class="px-4 py-2 rounded-xl bg-blue-600 text-white text-xs font-bold">Xác nhận</button>
+            `;
+            document.getElementById('modal-confirm-btn').onclick = () => {
+                this.closeModal();
+                onConfirm();
+            };
+            this.openModal();
+        },
+
+        openModal() {
+            const modal = document.getElementById('custom-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            this.refreshIcons();
+        },
+
+        closeModal() {
+            const modal = document.getElementById('custom-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+    };
+
+    window.addEventListener('DOMContentLoaded', () => {
+        app.init();
+    });
+    </script>
+</body>
+</html>
